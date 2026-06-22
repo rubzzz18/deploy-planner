@@ -1,5 +1,5 @@
-const CACHE = 'aov-v1';
-const ASSETS = ['./action-ou-verite.html', './icon-192.png', './icon-512.png'];
+const CACHE = 'pp-v1';
+const ASSETS = ['./planner.html', './icon-192.png', './icon-512.png'];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(ASSETS)));
@@ -15,6 +15,6 @@ self.addEventListener('activate', e => {
 
 self.addEventListener('fetch', e => {
   e.respondWith(
-    caches.match(e.request).then(r => r || fetch(e.request).catch(() => caches.match('./action-ou-verite.html')))
+    caches.match(e.request).then(r => r || fetch(e.request).catch(() => caches.match('./planner.html')))
   );
 });

@@ -6,10 +6,10 @@
   <meta name="theme-color" content="#ff4d8d">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <meta name="apple-mobile-web-app-title" content="Action / Vérité">
+  <meta name="apple-mobile-web-app-title" content="PlannerPro">
   <link rel="manifest" href="manifest.json">
   <link rel="apple-touch-icon" href="icon-192.png">
-  <title>Action ou Vérité 🔥</title>
+  <title>PlannerPro</title>
   <style>
     *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
 
@@ -814,7 +814,7 @@
 </head>
 <body>
 
-<!-- ======================== LOCK ======================== -->
+<!-- s1 -->
 <div class="screen active" id="s-lock">
   <div class="lock-wrap">
     <div class="lock-icon">📅</div>
@@ -830,7 +830,7 @@
   </div>
 </div>
 
-<!-- ======================== WELCOME ======================== -->
+<!-- s2 -->
 <div class="screen" id="s-welcome">
   <div class="logo">Chauddd<br>bizzzzz 🤍</div>
   <div class="logo-sub">Le jeu qui fait monter la température</div>
@@ -845,7 +845,7 @@
   <button class="btn btn-hot" onclick="go('setup')">Commencer le jeu</button>
 </div>
 
-<!-- ======================== SETUP ======================== -->
+<!-- s3 -->
 <div class="screen" id="s-setup">
   <div class="section-title">🎭 Les joueurs</div>
 
@@ -874,7 +874,7 @@
   <button class="btn btn-ghost" onclick="go('welcome')">Retour</button>
 </div>
 
-<!-- ======================== GAME ======================== -->
+<!-- s4 -->
 <div class="screen" id="s-game">
   <div class="game-wrap">
 
@@ -931,7 +931,7 @@
   </div>
 </div>
 
-<!-- ======================== LEVEL-UP OVERLAY ======================== -->
+<!-- s5 -->
 <div class="overlay" id="overlay">
   <div class="overlay-icon" id="ov-icon">🔥</div>
   <div class="overlay-title" id="ov-title" style="background:linear-gradient(135deg,#e74c3c,#f39c12);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text">Niveau 2 !</div>
@@ -948,7 +948,7 @@
   <button class="btn btn-ghost" onclick="closeEjacFlash()" style="color:#fff;border-color:rgba(255,255,255,.4);padding:18px 52px;font-size:1.15rem;min-width:220px">Continuer 👉</button>
 </div>
 
-<!-- ======================== HOW-TO MODAL ======================== -->
+<!-- s6 -->
 <div class="modal-overlay" id="modal-howto">
   <div class="modal-box">
     <div class="modal-title">🎮 Comment jouer</div>
@@ -976,7 +976,7 @@
   </div>
 </div>
 
-<!-- ======================== HISTORY PANEL ======================== -->
+<!-- s7 -->
 <div class="history-panel" id="history-panel">
   <div class="history-inner">
     <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:20px">
@@ -987,7 +987,7 @@
   </div>
 </div>
 
-<!-- ======================== AFTERCARE ======================== -->
+<!-- s8 -->
 <div class="screen" id="s-aftercare">
   <div class="aftercare-icon">🤍</div>
   <div class="aftercare-title">Belle session !</div>
