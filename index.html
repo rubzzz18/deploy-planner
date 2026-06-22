@@ -591,6 +591,70 @@
     ::-webkit-scrollbar-track { background: transparent; }
     ::-webkit-scrollbar-thumb { background: rgba(255,255,255,.15); border-radius: 4px; }
 
+    /* ---- LOCK SCREEN ---- */
+    #s-lock {
+      background: #f0f2f5;
+      color: #1a1a2e;
+      justify-content: center;
+    }
+    .lock-wrap {
+      display: flex; flex-direction: column;
+      align-items: center;
+      width: 100%; max-width: 320px;
+      position: relative;
+    }
+    .lock-icon {
+      font-size: 2.4rem;
+      background: #1a5fd4;
+      border-radius: 20px;
+      width: 72px; height: 72px;
+      display: flex; align-items: center; justify-content: center;
+      margin-bottom: 16px;
+      box-shadow: 0 6px 24px rgba(26,95,212,.28);
+    }
+    .lock-appname {
+      font-size: 1.55rem; font-weight: 800;
+      color: #111827; margin-bottom: 4px;
+      letter-spacing: -.3px;
+    }
+    .lock-appsub {
+      font-size: .83rem; color: #6b7280;
+      margin-bottom: 38px;
+    }
+    .lock-field {
+      width: 100%;
+      display: flex; flex-direction: column; gap: 10px;
+    }
+    .lock-input {
+      width: 100%; padding: 14px 16px;
+      border: 1.5px solid #d1d5db;
+      border-radius: 12px;
+      font-size: 1rem;
+      background: #fff; color: #111827;
+      outline: none;
+      transition: border-color .18s;
+      -webkit-appearance: none;
+    }
+    .lock-input:focus { border-color: #1a5fd4; box-shadow: 0 0 0 3px rgba(26,95,212,.1); }
+    .lock-submit {
+      width: 100%; padding: 14px;
+      background: #1a5fd4; color: #fff;
+      border: none; border-radius: 12px;
+      font-size: .98rem; font-weight: 700;
+      cursor: pointer; transition: background .18s;
+    }
+    .lock-submit:hover { background: #1550b8; }
+    .lock-submit:active { transform: scale(.98); }
+    .lock-err {
+      text-align: center; font-size: .82rem;
+      color: #dc2626; min-height: 18px;
+    }
+    .lock-footer {
+      margin-top: 48px;
+      font-size: .72rem; color: #9ca3af;
+      text-align: center;
+    }
+
     @media (max-height: 600px) {
       .logo { font-size: 2.2rem; }
       .level-chips { margin-bottom: 24px; }
@@ -750,8 +814,24 @@
 </head>
 <body>
 
+<!-- ======================== LOCK ======================== -->
+<div class="screen active" id="s-lock">
+  <div class="lock-wrap">
+    <div class="lock-icon">📅</div>
+    <div class="lock-appname">PlannerPro</div>
+    <div class="lock-appsub">Agenda &amp; Tâches Professionnelles</div>
+    <div class="lock-field">
+      <input id="lock-pwd" class="lock-input" type="password"
+        placeholder="Mot de passe"
+        onkeydown="if(event.key==='Enter')checkPwd()">
+      <button class="lock-submit" onclick="checkPwd()">Se connecter</button>
+      <div class="lock-err" id="lock-err"></div>
+    </div>
+  </div>
+</div>
+
 <!-- ======================== WELCOME ======================== -->
-<div class="screen active" id="s-welcome">
+<div class="screen" id="s-welcome">
   <div class="logo">Chauddd<br>bizzzzz 🤍</div>
   <div class="logo-sub">Le jeu qui fait monter la température</div>
 
@@ -1170,6 +1250,39 @@ function playSoundBeep() {
   playTone(440, 0.07, 0.12);
 }
 
+// ========== LOCK ==========
+let _lockFails = 0;
+let _lockUntil = 0;
+
+async function checkPwd() {
+  const now = Date.now();
+  if (now < _lockUntil) {
+    const s = Math.ceil((_lockUntil - now) / 1000);
+    document.getElementById('lock-err').textContent = `Trop de tentatives — réessaie dans ${s}s`;
+    return;
+  }
+  const val = document.getElementById('lock-pwd').value;
+  const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(val));
+  const hex = Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2,'0')).join('');
+  if (hex === 'd47d3d857da6c414e93f32690bfc72f6d04c700aa02d1b15b81dc8bc96c504ab') {
+    _lockFails = 0;
+    go('welcome');
+  } else {
+    _lockFails++;
+    document.getElementById('lock-pwd').value = '';
+    document.getElementById('lock-pwd').focus();
+    const err = document.getElementById('lock-err');
+    if (_lockFails >= 3) {
+      _lockUntil = Date.now() + 30000;
+      _lockFails = 0;
+      err.textContent = 'Trop de tentatives — bloqué 30s';
+    } else {
+      err.textContent = `Mot de passe incorrect (${_lockFails}/3)`;
+    }
+    setTimeout(() => { err.textContent = ''; }, 3000);
+  }
+}
+
 // ========== NAV ==========
 function go(id) {
   if (id !== 'game') { stopTimer(); stopMasterTick(); }
@@ -1256,6 +1369,10 @@ function toggleHistory() {
   }
 }
 
+function esc(s) {
+  return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+
 function renderHistory() {
   const list = document.getElementById('history-list');
   if (!cardHistory.length) {
@@ -1264,9 +1381,9 @@ function renderHistory() {
   }
   list.innerHTML = [...cardHistory].reverse().map(h => `
     <div class="history-item">
-      <div class="history-item-meta">${h.player}</div>
-      <div class="history-item-type ${h.type}">${h.type === 'verite' ? 'VÉRITÉ' : h.type === 'action' ? 'ACTION' : 'POSITION'}</div>
-      <div class="history-item-text">${h.text}</div>
+      <div class="history-item-meta">${esc(h.player)}</div>
+      <div class="history-item-type ${esc(h.type)}">${h.type === 'verite' ? 'VÉRITÉ' : h.type === 'action' ? 'ACTION' : 'POSITION'}</div>
+      <div class="history-item-text">${esc(h.text)}</div>
     </div>
   `).join('');
 }
