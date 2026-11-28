@@ -1,0 +1,115 @@
+# Protocole de recherche — EUR/USD
+
+Ce document est écrit et versionné **avant** le premier backtest. Les règles,
+les paramètres de base et les seuils ci-dessous ne sont plus modifiés ensuite.
+Toute modification ultérieure doit être une nouvelle version datée, et compte
+comme une nouvelle hypothèse testée.
+
+Résultat accepté d'avance : « aucune stratégie ne passe ».
+
+## 1. Données
+
+| Jeu | Période | Usage |
+|---|---|---|
+| Développement (in-sample) | 2009-01-01 → 2016-12-31 | Tous les tests, la robustesse, la sélection |
+| Validation finale (out-of-sample) | 2017-01-01 → 2018-12-31, plus mars → septembre 2026 | Une seule exécution, sur une seule stratégie |
+
+- Bougies M1 EUR/USD (prix bid), source HistData via `vdtdg/EURUSD-market-data`
+  (2000–2018) et échantillon `getdata-finance` (2026).
+- Horodatage source : heure locale de New York (vérifié : ouverture hebdomadaire
+  à 17:00 toute l'année, pic de volatilité à 08:30 été comme hiver). Converti en
+  UTC, puis en heure de Londres pour la stratégie C (changements d'heure inclus).
+- **Limite connue** : aucune donnée entre 2019 et février 2026. Une stratégie
+  validée ici resterait à confirmer sur cette période.
+- Les données de validation ne sont ni chargées ni regardées tant qu'une
+  stratégie n'a pas été sélectionnée.
+
+## 2. Modèle d'exécution et de frais
+
+- Capital simulé : 1 000 €. Risque : 0,5 % du capital courant par trade
+  (taille = risque / distance au stop ; lots fractionnaires).
+- Spread : 0,4 pip ; 1,5 pip pendant le rollover (16:00–18:00 New York).
+- Commission : 0,7 pip aller-retour.
+- Slippage : 0,2 pip sur chaque ordre stop ou au marché (entrée et stop loss) ;
+  aucun sur le take profit (ordre limite).
+- Achats exécutés à l'ask (bid + spread), ventes au bid. Un stop de position
+  courte se déclenche sur l'ask.
+- Si le stop et l'objectif sont touchés dans la même bougie M1 : le stop est
+  retenu. En cas de gap au-delà du stop : sortie à l'ouverture.
+- Sensibilité rapportée avec des frais ×1,5 et ×2.
+
+## 3. Stratégie C — London Session Breakout (prioritaire)
+
+Heures en heure de Londres. Jours : lundi à vendredi.
+
+1. Range asiatique : plus haut et plus bas (bid) entre 00:00 et 08:00.
+   Jour ignoré si le range fait moins de 10 pips ou si plus de 20 % des
+   bougies M1 manquent.
+2. Ordres placés à 08:00 : achat stop à (haut + 1 pip), vente stop à
+   (bas − 1 pip). Valables jusqu'à 12:00.
+3. Seul le premier déclenchement compte : un trade maximum par jour, pas de
+   retournement. Si les deux se déclenchent dans la même bougie M1, pas de trade.
+4. Stop loss : côté opposé du range (bas − 1 pip pour un achat, haut + 1 pip
+   pour une vente).
+5. Take profit : 1R.
+6. Sortie au marché à 16:00 si ni stop ni objectif touché.
+
+Grille de robustesse (24 variantes, base incluse) : fin du range {07:00, 08:00}
+× stop {côté opposé, milieu du range} × objectif {1R, 1,5R, 2R} × sortie
+horaire {16:00, 20:00}.
+
+## 4. Stratégie A — Trend Following + pullback
+
+Bougies H1 (UTC) construites à partir du M1.
+
+Achat (vente : conditions miroir) :
+
+1. Clôture au-dessus de l'EMA 200 et EMA 50 au-dessus de l'EMA 200.
+2. Pullback : le plus bas de la bougie touche ou passe sous l'EMA 50.
+3. Confirmation : la même bougie clôture au-dessus de l'EMA 50 et au-dessus de
+   son ouverture.
+4. Entrée au marché à l'ouverture de la bougie H1 suivante (ignorée si un trou
+   de cotation la sépare du signal, par exemple le week-end).
+5. Stop loss : plus bas des 10 dernières bougies H1 (signal inclus) − 1 pip.
+   Trade ignoré si la distance au stop est inférieure à 8 pips.
+6. Take profit : 2R. Pas de sortie horaire.
+7. Une seule position à la fois.
+
+Pas de RSI, pas de H4, pas de M15.
+
+Grille de robustesse (81 variantes, base incluse) : EMA rapide {40, 50, 60}
+× EMA lente {150, 200, 250} × recul du stop {5, 10, 20} × objectif {1,5R, 2R, 3R}.
+
+## 5. Comparaison aux entrées aléatoires
+
+- C : mêmes jours éligibles, minute d'entrée aléatoire entre 08:00 et 12:00,
+  sens aléatoire, entrée au marché, même distance de stop que la stratégie ce
+  jour-là, même objectif en R, même sortie horaire, mêmes frais.
+- A : bougie H1 aléatoire, sens aléatoire, distance de stop tirée parmi celles
+  de la stratégie, même objectif en R, mêmes frais.
+- On tire 10 000 échantillons de même taille que la stratégie dans ce réservoir.
+  p = part des échantillons aléatoires dont le R moyen égale ou dépasse celui
+  de la stratégie.
+
+## 6. Critères (tous requis, sur la configuration de base, in-sample)
+
+| Critère | Seuil |
+|---|---|
+| Nombre de trades | ≥ 300 |
+| Espérance nette | R moyen > 0 après frais |
+| Profit factor | > 1,2 |
+| Drawdown maximal | < 10 % |
+| Robustesse | ≥ 70 % des variantes de la grille avec R moyen net > 0 |
+| Entrées aléatoires | p < 0,05 |
+
+La grille sert uniquement à mesurer la robustesse : on ne remplace pas la
+configuration de base par la meilleure variante.
+
+## 7. Sélection et validation finale
+
+- Aucune stratégie ne passe : arrêt. Les données de validation restent intactes.
+- Une seule passe : elle est sélectionnée.
+- Les deux passent : celle dont la statistique t du R moyen est la plus élevée.
+- La stratégie sélectionnée est exécutée **une seule fois** sur les données de
+  validation, avec la configuration de base. Elle est validée si le R moyen net
+  est > 0 et le profit factor > 1,0 ; sinon elle est rejetée, sans second essai.
