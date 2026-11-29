@@ -206,6 +206,42 @@ def orb(d, or_min, rr, cost_fn):
     return rs, days
 
 
+def orb_retest(d, or_min, rr, cost_fn, stop_mid=False, tf=5):
+    """ORB "cassure + retest" (type indicateur ORB de Flux Charts) : clôture hors du range,
+    retour sur le niveau cassé, puis entrée à la clôture de la bougie qui tient le niveau."""
+    rs, days = [], 0
+    for _, g in sessions(d):
+        days += 1
+        hi, lo = g.high.values[:or_min].max(), g.low.values[:or_min].min()
+        b = resample(g.iloc[or_min:], f"{tf}min")
+        h, l, c = b.high.values, b.low.values, b.close.values
+        t = b.index.strftime("%H:%M").values
+        side = 0
+        for i in range(len(c)):
+            if t[i] >= "15:00":
+                break
+            if side == 0:                                   # on attend une clôture hors du range
+                side = 1 if c[i] > hi else (-1 if c[i] < lo else 0)
+                continue
+            lvl = hi if side > 0 else lo
+            touched = l[i] <= lvl if side > 0 else h[i] >= lvl
+            if not touched:
+                continue
+            held = c[i] > lvl if side > 0 else c[i] < lvl
+            if not held:                                    # retest raté : la cassure est annulée
+                side = 1 if c[i] > hi else (-1 if c[i] < lo else 0)
+                continue
+            entry = c[i]
+            stop = (hi + lo) / 2 if stop_mid else (lo if side > 0 else hi)
+            risk = side * (entry - stop)
+            if i + 1 >= len(c) or risk <= 0:
+                break
+            px, _ = walk(h, l, c, i + 1, side, entry, stop, entry + side * rr * risk)
+            rs.append((side * (px - entry) - cost_fn(entry)) / risk)
+            break
+    return rs, days
+
+
 def fvg(d, tf, rr, cost_fn, start="10:00", end="11:00"):
     """ICT "Silver Bullet" : premier fair value gap entre 10h et 11h NY, entrée au retour dans le gap."""
     rs, days = [], 0
@@ -307,6 +343,12 @@ def main():
                 r, days = orb(d, or_min, rr, cost)
                 tgt = "sortie à la clôture" if rr is None else f"objectif {rr}R"
                 rows.append(r_stats(r, days, f"ORB {or_min} min, {tgt}"))
+        for or_min in (5, 15, 30):
+            for stop_mid in (False, True):
+                for rr in (0.5, 1, 2):
+                    r, days = orb_retest(d, or_min, rr, cost, stop_mid)
+                    sl = "stop milieu du range" if stop_mid else "stop côté opposé"
+                    rows.append(r_stats(r, days, f"ORB {or_min} min + retest, {sl}, objectif {rr}R"))
         for tf in (1, 5):
             for rr in (1, 2, 3):
                 r, days = fvg(d, tf, rr, cost)

@@ -55,6 +55,24 @@
 | ORB 30 min, objectif 1R | 105 | 102 | 47.06 | -0.11 | 0.76 | -10.71 | -15.74 |
 | ORB 30 min, objectif 2R | 105 | 102 | 42.16 | -0.16 | 0.67 | -15.07 | -19.21 |
 | ORB 30 min, sortie à la clôture | 105 | 102 | 42.16 | -0.12 | 0.75 | -12.00 | -17.71 |
+| ORB 5 min + retest, stop côté opposé, objectif 0.5R | 105 | 78 | 60.26 | -0.08 | 0.78 | -6.32 | -9.09 |
+| ORB 5 min + retest, stop côté opposé, objectif 1R | 105 | 78 | 43.59 | -0.13 | 0.75 | -10.30 | -13.42 |
+| ORB 5 min + retest, stop côté opposé, objectif 2R | 105 | 78 | 34.62 | -0.20 | 0.66 | -15.11 | -15.92 |
+| ORB 5 min + retest, stop milieu du range, objectif 0.5R | 105 | 78 | 62.82 | -0.05 | 0.85 | -4.30 | -8.47 |
+| ORB 5 min + retest, stop milieu du range, objectif 1R | 105 | 78 | 52.56 | 0.04 | 1.10 | 3.18 | -8.50 |
+| ORB 5 min + retest, stop milieu du range, objectif 2R | 105 | 78 | 37.18 | 0.04 | 1.07 | 2.40 | -9.44 |
+| ORB 15 min + retest, stop côté opposé, objectif 0.5R | 105 | 89 | 60.67 | -0.04 | 0.87 | -3.86 | -8.27 |
+| ORB 15 min + retest, stop côté opposé, objectif 1R | 105 | 89 | 46.07 | -0.12 | 0.71 | -10.77 | -12.48 |
+| ORB 15 min + retest, stop côté opposé, objectif 2R | 105 | 89 | 43.82 | -0.08 | 0.81 | -7.36 | -10.09 |
+| ORB 15 min + retest, stop milieu du range, objectif 0.5R | 105 | 89 | 66.29 | 0.00 | 1.00 | -0.11 | -6.68 |
+| ORB 15 min + retest, stop milieu du range, objectif 1R | 105 | 89 | 46.07 | -0.09 | 0.83 | -7.80 | -11.59 |
+| ORB 15 min + retest, stop milieu du range, objectif 2R | 105 | 89 | 35.96 | -0.13 | 0.78 | -11.49 | -16.44 |
+| ORB 30 min + retest, stop côté opposé, objectif 0.5R | 105 | 84 | 60.71 | 0.00 | 1.00 | -0.09 | -4.35 |
+| ORB 30 min + retest, stop côté opposé, objectif 1R | 105 | 84 | 50.00 | -0.04 | 0.88 | -3.57 | -7.28 |
+| ORB 30 min + retest, stop côté opposé, objectif 2R | 105 | 84 | 46.43 | -0.09 | 0.75 | -7.19 | -9.98 |
+| ORB 30 min + retest, stop milieu du range, objectif 0.5R | 105 | 84 | 66.67 | -0.01 | 0.97 | -0.99 | -5.85 |
+| ORB 30 min + retest, stop milieu du range, objectif 1R | 105 | 84 | 51.19 | -0.02 | 0.95 | -1.97 | -7.30 |
+| ORB 30 min + retest, stop milieu du range, objectif 2R | 105 | 84 | 41.67 | -0.03 | 0.94 | -2.96 | -10.82 |
 | Fair value gap 10h-11h, bougies 1 min, objectif 1R | 105 | 93 | 48.39 | -0.07 | 0.88 | -6.33 | -13.90 |
 | Fair value gap 10h-11h, bougies 1 min, objectif 2R | 105 | 93 | 41.94 | 0.23 | 1.37 | 22.01 | -8.28 |
 | Fair value gap 10h-11h, bougies 1 min, objectif 3R | 105 | 93 | 32.26 | 0.26 | 1.37 | 24.97 | -10.00 |
