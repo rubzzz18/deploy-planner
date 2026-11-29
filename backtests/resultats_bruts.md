@@ -1,0 +1,63 @@
+### BTC, bougies 1 heure — achat seulement (2018-01-01 → 2026-11-28)
+
+| stratégie | trades | gagnants % | profit factor | rendement total % | par an % | pire chute % | 2018-mi 2022 % | mi 2022-2026 % |
+|---|---|---|---|---|---|---|---|---|
+| Croisement EMA 9/21 | 1738 | 26.93 | 1.13 | 1.41 | 0.16 | -76.86 | 34.15 | -24.41 |
+| Golden cross SMA 50/200 | 251 | 33.47 | 1.60 | 586.38 | 24.12 | -54.96 | 197.57 | 130.66 |
+| RSI 14 : achat <30, vente >70 | 294 | 61.90 | 0.89 | -83.71 | -18.41 | -87.63 | -78.55 | -24.04 |
+| Rebond Bollinger (20,2) | 1441 | 65.09 | 0.86 | -95.38 | -29.18 | -96.04 | -87.02 | -64.44 |
+| Supertrend (10,3) | 918 | 36.27 | 1.19 | 144.98 | 10.57 | -68.47 | 183.72 | -13.66 |
+| MACD croise signal + filtre EMA 200 | 2206 | 29.69 | 1.17 | 35.48 | 3.46 | -65.46 | 96.02 | -30.88 |
+| Référence : acheter et garder | 1 | 100.00 |  | 334.93 | 17.93 | -81.46 | 45.84 | 198.23 |
+
+### BTC, bougies 1 heure — achat + vente à découvert (2018-01-01 → 2026-11-28)
+
+| stratégie | trades | gagnants % | profit factor | rendement total % | par an % | pire chute % | 2018-mi 2022 % | mi 2022-2026 % |
+|---|---|---|---|---|---|---|---|---|
+| Croisement EMA 9/21 | 3477 | 25.51 | 0.93 | -97.35 | -33.45 | -98.72 | -77.26 | -88.34 |
+| Supertrend (10,3) | 1836 | 33.50 | 0.99 | -83.87 | -18.51 | -96.13 | 5.22 | -84.67 |
+
+### BTC, bougies 1 jour — achat seulement (2018-01-01 → 2026-11-28)
+
+| stratégie | trades | gagnants % | profit factor | rendement total % | par an % | pire chute % | 2018-mi 2022 % | mi 2022-2026 % |
+|---|---|---|---|---|---|---|---|---|
+| Croisement EMA 9/21 | 67 | 32.84 | 2.82 | 1296.36 | 34.41 | -61.22 | 476.06 | 142.40 |
+| Golden cross SMA 50/200 | 9 | 55.56 | 5.44 | 449.72 | 21.07 | -65.42 | 289.63 | 41.09 |
+| RSI 14 : achat <30, vente >70 | 13 | 61.54 | 1.49 | 4.41 | 0.48 | -51.75 | -0.75 | 5.20 |
+| Rebond Bollinger (20,2) | 52 | 65.38 | 1.07 | -22.95 | -2.88 | -63.52 | -46.03 | 42.76 |
+| Supertrend (10,3) | 39 | 41.03 | 2.79 | 708.72 | 26.42 | -62.17 | 431.46 | 52.17 |
+| MACD croise signal + filtre EMA 200 | 88 | 32.95 | 2.04 | 425.25 | 20.45 | -37.30 | 244.57 | 52.44 |
+| Référence : acheter et garder | 1 | 100.00 |  | 341.36 | 18.12 | -81.18 | 47.99 | 198.23 |
+
+### BTC, bougies 1 jour — achat + vente à découvert (2018-01-01 → 2026-11-28)
+
+| stratégie | trades | gagnants % | profit factor | rendement total % | par an % | pire chute % | 2018-mi 2022 % | mi 2022-2026 % |
+|---|---|---|---|---|---|---|---|---|
+| Croisement EMA 9/21 | 134 | 26.87 | 1.80 | 568.05 | 23.74 | -70.66 | 453.89 | 20.61 |
+| Supertrend (10,3) | 78 | 35.90 | 1.59 | 83.79 | 7.07 | -76.74 | 300.32 | -54.09 |
+
+### BTC 1 heure — MACD + EMA 200 avec stop et objectif 1,5R
+
+| stratégie | jours | trades | gagnants % | R moyen / trade | profit factor | rendement total % (1 % risqué) | pire chute % |
+|---|---|---|---|---|---|---|---|
+| MACD viral (stop dernier creux, objectif 1,5R) |  | 756 | 42.46 | -0.04 | 0.94 | -30.28 | -44.58 |
+
+### NQ (futures Nasdaq) 1 min, avr.-sept. 2026
+
+| stratégie | jours | trades | gagnants % | R moyen / trade | profit factor | rendement total % (1 % risqué) | pire chute % |
+|---|---|---|---|---|---|---|---|
+| ORB 5 min, objectif 1R | 105 | 105 | 43.81 | -0.14 | 0.75 | -14.28 | -15.93 |
+| ORB 5 min, objectif 2R | 105 | 105 | 31.43 | -0.15 | 0.78 | -15.02 | -16.36 |
+| ORB 5 min, sortie à la clôture | 105 | 105 | 27.62 | -0.13 | 0.82 | -14.04 | -15.07 |
+| ORB 15 min, objectif 1R | 105 | 105 | 42.86 | -0.18 | 0.67 | -17.77 | -20.37 |
+| ORB 15 min, objectif 2R | 105 | 105 | 36.19 | -0.22 | 0.63 | -20.80 | -23.92 |
+| ORB 15 min, sortie à la clôture | 105 | 105 | 33.33 | -0.26 | 0.58 | -24.05 | -27.19 |
+| ORB 30 min, objectif 1R | 105 | 102 | 47.06 | -0.11 | 0.76 | -10.71 | -15.74 |
+| ORB 30 min, objectif 2R | 105 | 102 | 42.16 | -0.16 | 0.67 | -15.07 | -19.21 |
+| ORB 30 min, sortie à la clôture | 105 | 102 | 42.16 | -0.12 | 0.75 | -12.00 | -17.71 |
+| Fair value gap 10h-11h, bougies 1 min, objectif 1R | 105 | 93 | 48.39 | -0.07 | 0.88 | -6.33 | -13.90 |
+| Fair value gap 10h-11h, bougies 1 min, objectif 2R | 105 | 93 | 41.94 | 0.23 | 1.37 | 22.01 | -8.28 |
+| Fair value gap 10h-11h, bougies 1 min, objectif 3R | 105 | 93 | 32.26 | 0.26 | 1.37 | 24.97 | -10.00 |
+| Fair value gap 10h-11h, bougies 5 min, objectif 1R | 105 | 69 | 52.17 | 0.03 | 1.06 | 1.60 | -6.26 |
+| Fair value gap 10h-11h, bougies 5 min, objectif 2R | 105 | 69 | 37.68 | 0.10 | 1.16 | 6.21 | -8.79 |
+| Fair value gap 10h-11h, bougies 5 min, objectif 3R | 105 | 69 | 27.54 | -0.07 | 0.90 | -5.55 | -13.69 |
