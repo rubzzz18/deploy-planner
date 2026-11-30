@@ -34,6 +34,14 @@ def load_nq_1m():
     return d[["open", "high", "low", "close"]].astype(float)
 
 
+def load_daily(name):
+    d = pd.read_csv(os.path.join(DATA, name))
+    d.columns = [c.lower() for c in d.columns]
+    d.index = pd.to_datetime(d.iloc[:, 0].astype(str).str[:10], utc=True)
+    d = d[["open", "high", "low", "close"]].astype(float).dropna()
+    return d[d.index >= "2018-01-01"]
+
+
 def resample(d, rule):
     return d.resample(rule).agg({"open": "first", "high": "max", "low": "min", "close": "last"}).dropna()
 
@@ -360,6 +368,23 @@ def main():
             rows.append({"stratégie": label, **st, "2018-mi 2022 %": x, "mi 2022-2026 %": y})
         mode = "achat + vente à découvert" if allow_short else "achat seulement"
         out.append(f"### Traders connus, BTC 1 jour — {mode}\n\n{table(rows)}\n")
+
+    assets = [("Bitcoin", day, FEE_BTC, 365), ("Ethereum", load_daily("eth_1d.csv"), FEE_BTC, 365),
+              ("Nasdaq-100 (ETF QQQ)", load_daily("qqq_1d.csv"), 0.0002, 252),
+              ("Or (futures GC)", load_daily("gold_1d.csv"), 0.0002, 252)]
+    for allow_short in (False, True):
+        rows = []
+        for asset, d, fee, ppy in assets:
+            strat = known_traders(d, allow_short)
+            for label, pos in strat.items():
+                if not label.startswith(("Tortues", "Référence")):
+                    continue
+                st, _ = run_position(d, pos, fee, ppy)
+                short = label.replace("Tortues (R. Dennis) : ", "Tortues ").replace("Référence : ", "")
+                rows.append({"actif": asset, "période": f"{d.index[0].date()} → {d.index[-1].date()}",
+                             "stratégie": short, **st})
+        mode = "achat + vente à découvert" if allow_short else "achat seulement"
+        out.append(f"### Tortues sur plusieurs actifs, bougies 1 jour — {mode}\n\n{table(rows)}\n")
 
     rs = macd_rr(btc)
     out.append("### BTC 1 heure — MACD + EMA 200 avec stop et objectif 1,5R\n\n"

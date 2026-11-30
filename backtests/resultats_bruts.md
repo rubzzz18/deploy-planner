@@ -53,6 +53,36 @@
 | Tortues (R. Dennis) : cassure 20 jours, sortie 10 jours | 89 | 41.57 | 2.14 | 545.15 | 23.26 | -62.74 | 806.73 | -28.85 |
 | Tortues (R. Dennis) : cassure 55 jours, sortie 20 jours | 41 | 46.34 | 2.84 | 452.30 | 21.13 | -58.87 | 663.92 | -27.70 |
 
+### Tortues sur plusieurs actifs, bougies 1 jour — achat seulement
+
+| actif | période | stratégie | trades | gagnants % | profit factor | rendement total % | par an % | pire chute % |
+|---|---|---|---|---|---|---|---|---|
+| Bitcoin | 2018-01-01 → 2026-11-28 | Tortues cassure 20 jours, sortie 10 jours | 43 | 44.19 | 4.02 | 1538.24 | 36.84 | -48.94 |
+| Bitcoin | 2018-01-01 → 2026-11-28 | Tortues cassure 55 jours, sortie 20 jours | 22 | 50.00 | 5.92 | 716.33 | 26.56 | -37.81 |
+| Bitcoin | 2018-01-01 → 2026-11-28 | acheter et garder | 1 | 100.00 |  | 341.36 | 18.12 | -81.18 |
+| Ethereum | 2018-01-01 → 2026-10-30 | Tortues cassure 20 jours, sortie 10 jours | 46 | 47.83 | 2.87 | 697.78 | 26.50 | -61.93 |
+| Ethereum | 2018-01-01 → 2026-10-30 | Tortues cassure 55 jours, sortie 20 jours | 21 | 47.62 | 5.33 | 804.33 | 28.30 | -63.41 |
+| Ethereum | 2018-01-01 → 2026-10-30 | acheter et garder | 1 | 100.00 |  | 197.27 | 13.12 | -93.97 |
+| Nasdaq-100 (ETF QQQ) | 2018-01-02 → 2026-10-30 | Tortues cassure 20 jours, sortie 10 jours | 37 | 51.35 | 2.88 | 138.49 | 10.37 | -18.07 |
+| Nasdaq-100 (ETF QQQ) | 2018-01-02 → 2026-10-30 | Tortues cassure 55 jours, sortie 20 jours | 18 | 61.11 | 5.68 | 114.80 | 9.07 | -13.42 |
+| Nasdaq-100 (ETF QQQ) | 2018-01-02 → 2026-10-30 | acheter et garder | 1 | 100.00 |  | 360.54 | 18.93 | -35.12 |
+| Or (futures GC) | 2021-09-24 → 2026-11-30 | Tortues cassure 20 jours, sortie 10 jours | 22 | 36.36 | 2.04 | 30.45 | 5.23 | -17.14 |
+| Or (futures GC) | 2021-09-24 → 2026-11-30 | Tortues cassure 55 jours, sortie 20 jours | 8 | 62.50 | 5.58 | 69.14 | 10.60 | -21.30 |
+| Or (futures GC) | 2021-09-24 → 2026-11-30 | acheter et garder | 1 | 100.00 |  | 110.05 | 15.28 | -33.90 |
+
+### Tortues sur plusieurs actifs, bougies 1 jour — achat + vente à découvert
+
+| actif | période | stratégie | trades | gagnants % | profit factor | rendement total % | par an % | pire chute % |
+|---|---|---|---|---|---|---|---|---|
+| Bitcoin | 2018-01-01 → 2026-11-28 | Tortues cassure 20 jours, sortie 10 jours | 89 | 41.57 | 2.14 | 545.15 | 23.26 | -62.74 |
+| Bitcoin | 2018-01-01 → 2026-11-28 | Tortues cassure 55 jours, sortie 20 jours | 41 | 46.34 | 2.84 | 452.30 | 21.13 | -58.87 |
+| Ethereum | 2018-01-01 → 2026-10-30 | Tortues cassure 20 jours, sortie 10 jours | 89 | 39.33 | 1.65 | 90.04 | 7.54 | -84.54 |
+| Ethereum | 2018-01-01 → 2026-10-30 | Tortues cassure 55 jours, sortie 20 jours | 40 | 42.50 | 2.91 | 343.41 | 18.36 | -75.03 |
+| Nasdaq-100 (ETF QQQ) | 2018-01-02 → 2026-10-30 | Tortues cassure 20 jours, sortie 10 jours | 67 | 38.81 | 1.20 | 15.09 | 1.61 | -30.29 |
+| Nasdaq-100 (ETF QQQ) | 2018-01-02 → 2026-10-30 | Tortues cassure 55 jours, sortie 20 jours | 30 | 46.67 | 1.21 | 7.66 | 0.84 | -24.69 |
+| Or (futures GC) | 2021-09-24 → 2026-11-30 | Tortues cassure 20 jours, sortie 10 jours | 35 | 37.14 | 1.61 | 28.45 | 4.91 | -25.82 |
+| Or (futures GC) | 2021-09-24 → 2026-11-30 | Tortues cassure 55 jours, sortie 20 jours | 14 | 50.00 | 2.72 | 55.69 | 8.85 | -28.74 |
+
 ### BTC 1 heure — MACD + EMA 200 avec stop et objectif 1,5R
 
 | stratégie | jours | trades | gagnants % | R moyen / trade | profit factor | rendement total % (1 % risqué) | pire chute % |

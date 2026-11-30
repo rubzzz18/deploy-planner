@@ -13,4 +13,10 @@ cd data
 [ -s nq_1m.csv ] || curl -fsSL -o nq_1m.csv \
   https://raw.githubusercontent.com/getdata-finance/nq-1m-ohlcv-stocks-historical-data/main/NQ_1m.csv
 
+# Ethereum (Binance, 2017 ->), QQQ = ETF Nasdaq-100 (2018 ->), or = futures GC (2021 ->), en bougies 1 jour
+R=https://raw.githubusercontent.com
+[ -s eth_1d.csv ] || curl -fsSL -o eth_1d.csv $R/alighazanfer59/Eth-Options-Strategies-/HEAD/data/ETHUSDT_1d_binance_full.csv
+[ -s qqq_1d.csv ] || curl -fsSL -o qqq_1d.csv $R/alighazanfer59/Eth-Options-Strategies-/HEAD/data/QQQ_1d.csv
+[ -s gold_1d.csv ] || curl -fsSL -o gold_1d.csv $R/shikerkattiyar11-debug/xauusd-gold-data/HEAD/data/xauusd_1d.csv
+
 ls -la
