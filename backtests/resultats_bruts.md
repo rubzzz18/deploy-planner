@@ -83,6 +83,24 @@
 | Or (futures GC) | 2021-09-24 → 2026-11-30 | Tortues cassure 20 jours, sortie 10 jours | 35 | 37.14 | 1.61 | 28.45 | 4.91 | -25.82 |
 | Or (futures GC) | 2021-09-24 → 2026-11-30 | Tortues cassure 55 jours, sortie 20 jours | 14 | 50.00 | 2.72 | 55.69 | 8.85 | -28.74 |
 
+### Élan de nuit — Nasdaq-100 (ETF QQQ) (2018-01-02 → 2026-10-30)
+
+| stratégie | trades | gagnants % | profit factor | rendement total % | par an % | pire chute % |
+|---|---|---|---|---|---|---|
+| Nuit seulement (achat clôture, vente ouverture), sans frais | 2219 | 56.38 | 1.18 | 180.05 | 12.41 | -27.43 |
+| Nuit seulement, frais inclus | 2219 | 53.67 | 1.04 | 15.30 | 1.63 | -35.32 |
+| Journée seulement (achat ouverture, vente clôture), frais inclus | 2220 | 52.03 | 0.98 | -31.49 | -4.20 | -38.10 |
+| Acheter et garder | 2219 | 56.02 | 1.16 | 360.63 | 18.94 | -35.12 |
+
+### Élan de nuit — S&P 500 (ETF SPY) (2018-01-02 → 2026-10-30)
+
+| stratégie | trades | gagnants % | profit factor | rendement total % | par an % | pire chute % |
+|---|---|---|---|---|---|---|
+| Nuit seulement (achat clôture, vente ouverture), sans frais | 2219 | 56.83 | 1.19 | 135.82 | 10.23 | -29.41 |
+| Nuit seulement, frais inclus | 2219 | 53.18 | 1.01 | -2.91 | -0.34 | -30.15 |
+| Journée seulement (achat ouverture, vente clôture), frais inclus | 2220 | 51.35 | 0.93 | -43.79 | -6.33 | -47.33 |
+| Acheter et garder | 2219 | 55.02 | 1.16 | 221.08 | 14.17 | -33.72 |
+
 ### BTC 1 heure — MACD + EMA 200 avec stop et objectif 1,5R
 
 | stratégie | jours | trades | gagnants % | R moyen / trade | profit factor | rendement total % (1 % risqué) | pire chute % |

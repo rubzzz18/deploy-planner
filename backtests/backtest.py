@@ -134,6 +134,21 @@ def known_traders(d, allow_short):
     return out
 
 
+def overnight(d, fee, ppy=252):
+    """"Élan de nuit" : acheter à la clôture, revendre à l'ouverture suivante (et l'inverse, en journée)."""
+    night = d.open / d.close.shift() - 1
+    dayr = d.close / d.open - 1
+    rows = []
+    for label, r, f in [("Nuit seulement (achat clôture, vente ouverture), sans frais", night, 0.0),
+                        ("Nuit seulement, frais inclus", night, fee),
+                        ("Journée seulement (achat ouverture, vente clôture), frais inclus", dayr, fee),
+                        ("Acheter et garder", d.close.pct_change(), 0.0)]:
+        net = (r.dropna() - 2 * f)
+        eq = (1 + net).cumprod()
+        rows.append({"stratégie": label, **stats(eq, net, ppy)})
+    return rows
+
+
 def run_position(d, pos, fee, periods_per_year):
     ret = d.close.pct_change().fillna(0.0)
     p = pos.shift().fillna(0.0)                      # exécuté à la bougie suivante
@@ -385,6 +400,11 @@ def main():
                              "stratégie": short, **st})
         mode = "achat + vente à découvert" if allow_short else "achat seulement"
         out.append(f"### Tortues sur plusieurs actifs, bougies 1 jour — {mode}\n\n{table(rows)}\n")
+
+    for asset, file in [("Nasdaq-100 (ETF QQQ)", "qqq_1d.csv"), ("S&P 500 (ETF SPY)", "spy_1d.csv")]:
+        d = load_daily(file)
+        out.append(f"### Élan de nuit — {asset} ({d.index[0].date()} → {d.index[-1].date()})\n\n"
+                   + table(overnight(d, 0.0002)) + "\n")
 
     rs = macd_rr(btc)
     out.append("### BTC 1 heure — MACD + EMA 200 avec stop et objectif 1,5R\n\n"
