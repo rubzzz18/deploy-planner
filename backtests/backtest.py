@@ -105,6 +105,27 @@ def positions(d, allow_short):
     return out
 
 
+def known_traders(d, allow_short):
+    """Stratégies publiées par des traders connus (règles simplifiées, sans pyramidage)."""
+    c, out = d.close, {}
+
+    def turtle(n_in, n_out):
+        up, dn = d.high.rolling(n_in).max().shift(), d.low.rolling(n_in).min().shift()
+        xl, xs = d.low.rolling(n_out).min().shift(), d.high.rolling(n_out).max().shift()
+        pos = hold_state(c > up, c < xl)
+        return pos - hold_state(c < dn, c > xs) if allow_short else pos
+
+    out["Tortues (R. Dennis) : cassure 20 jours, sortie 10 jours"] = turtle(20, 10)
+    out["Tortues (R. Dennis) : cassure 55 jours, sortie 20 jours"] = turtle(55, 20)
+    if not allow_short:
+        s200 = c.rolling(200).mean()
+        out["Larry Connors : RSI 2 < 10 au-dessus de la SMA 200, sortie SMA 5"] = hold_state(
+            (rsi(c, 2) < 10) & (c > s200), c > c.rolling(5).mean())
+        out["Meb Faber : acheté au-dessus de la SMA 200 jours, sinon cash"] = (c > s200).astype(float)
+        out["Référence : acheter et garder"] = pd.Series(1.0, index=d.index)
+    return out
+
+
 def run_position(d, pos, fee, periods_per_year):
     ret = d.close.pct_change().fillna(0.0)
     p = pos.shift().fillna(0.0)                      # exécuté à la bougie suivante
@@ -329,6 +350,16 @@ def main():
                 rows.append({"stratégie": label, **st, "2018-mi 2022 %": a, "mi 2022-2026 %": b})
             mode = "achat + vente à découvert" if allow_short else "achat seulement"
             out.append(f"### {name} — {mode} ({d.index[0].date()} → {d.index[-1].date()})\n\n{table(rows)}\n")
+
+    day = resample(btc, "1D")
+    for allow_short in (False, True):
+        rows = []
+        for label, pos in known_traders(day, allow_short).items():
+            st, eq = run_position(day, pos, FEE_BTC, 365)
+            x, y = split_returns(eq, cut)
+            rows.append({"stratégie": label, **st, "2018-mi 2022 %": x, "mi 2022-2026 %": y})
+        mode = "achat + vente à découvert" if allow_short else "achat seulement"
+        out.append(f"### Traders connus, BTC 1 jour — {mode}\n\n{table(rows)}\n")
 
     rs = macd_rr(btc)
     out.append("### BTC 1 heure — MACD + EMA 200 avec stop et objectif 1,5R\n\n"

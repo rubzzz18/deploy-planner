@@ -36,6 +36,23 @@
 | Croisement EMA 9/21 | 134 | 26.87 | 1.80 | 568.05 | 23.74 | -70.66 | 453.89 | 20.61 |
 | Supertrend (10,3) | 78 | 35.90 | 1.59 | 83.79 | 7.07 | -76.74 | 300.32 | -54.09 |
 
+### Traders connus, BTC 1 jour — achat seulement
+
+| stratégie | trades | gagnants % | profit factor | rendement total % | par an % | pire chute % | 2018-mi 2022 % | mi 2022-2026 % |
+|---|---|---|---|---|---|---|---|---|
+| Tortues (R. Dennis) : cassure 20 jours, sortie 10 jours | 43 | 44.19 | 4.02 | 1538.24 | 36.84 | -48.94 | 880.84 | 67.02 |
+| Tortues (R. Dennis) : cassure 55 jours, sortie 20 jours | 22 | 50.00 | 5.92 | 716.33 | 26.56 | -37.81 | 450.27 | 48.35 |
+| Larry Connors : RSI 2 < 10 au-dessus de la SMA 200, sortie SMA 5 | 71 | 76.06 | 2.13 | 115.28 | 8.98 | -33.04 | 23.80 | 73.90 |
+| Meb Faber : acheté au-dessus de la SMA 200 jours, sinon cash | 32 | 25.00 | 6.09 | 930.45 | 29.91 | -63.81 | 239.07 | 203.90 |
+| Référence : acheter et garder | 1 | 100.00 |  | 341.36 | 18.12 | -81.18 | 47.99 | 198.23 |
+
+### Traders connus, BTC 1 jour — achat + vente à découvert
+
+| stratégie | trades | gagnants % | profit factor | rendement total % | par an % | pire chute % | 2018-mi 2022 % | mi 2022-2026 % |
+|---|---|---|---|---|---|---|---|---|
+| Tortues (R. Dennis) : cassure 20 jours, sortie 10 jours | 89 | 41.57 | 2.14 | 545.15 | 23.26 | -62.74 | 806.73 | -28.85 |
+| Tortues (R. Dennis) : cassure 55 jours, sortie 20 jours | 41 | 46.34 | 2.84 | 452.30 | 21.13 | -58.87 | 663.92 | -27.70 |
+
 ### BTC 1 heure — MACD + EMA 200 avec stop et objectif 1,5R
 
 | stratégie | jours | trades | gagnants % | R moyen / trade | profit factor | rendement total % (1 % risqué) | pire chute % |
