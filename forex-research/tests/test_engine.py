@@ -100,3 +100,27 @@ def test_time_of_day_short_then_long():
     tr = time_of_day(m, last, ZERO)
     assert abs(tr["r"][0] - 20 / 50) < 0.01 and abs(tr["r"][1] - 10 / 50) < 0.01
     assert np.allclose(time_of_day(m, last, ZERO, flip=True)["r"], -tr["r"])
+
+
+def test_time_of_day_jpy_variant_and_recorded_spread():
+    from fxr.strategies import TimeOfDayParams, time_of_day, time_of_day_legs
+    days = pd.bdate_range("2015-01-05", periods=21)   # hiver : 00:00 UTC = 19:00 New York la veille
+    t = pd.Series(pd.date_range(days[0], periods=21 * 1440 + 7 * 1440, freq="min"))
+    t = t[t.dt.dayofweek < 5].reset_index(drop=True)
+    c = np.full(len(t), 1.2000)
+    c[::2] += 0.0050
+    last = days[-1]
+    buy = (t >= last - pd.Timedelta(hours=5)) & (t < last + pd.Timedelta(hours=3))   # 19:00 -> 03:00
+    sell = (t >= last + pd.Timedelta(hours=3)) & (t < last + pd.Timedelta(hours=11))
+    c[(t >= last - pd.Timedelta(hours=5)).values] = 1.2000
+    c[buy.values] = np.linspace(1.2000, 1.2030, buy.sum())
+    c[sell.values] = np.linspace(1.2030, 1.2010, sell.sum())
+    c[(t >= last + pd.Timedelta(hours=11)).values] = 1.2010
+    m = from_ny_local(t, c, c, c, c, spr=np.full(len(t), 2 * PIP))
+    legs = [g for g in time_of_day_legs(m, TimeOfDayParams(jpy=True, switch=180, end=660), 0) if m.ndate[g[1]] == m.ndate[-1]]
+    assert [g[2] for g in legs] == [1, -1]
+    assert m.ts[legs[0][0]] % 86400 == 0 and m.nmin[legs[0][1]] == 180
+    gross = time_of_day(m, legs, ZERO)["r"] * legs[0][3] / PIP
+    assert abs(gross[0] - 30) < 0.5 and abs(gross[1] - 20) < 0.5
+    net = time_of_day(m, legs, Costs(commission_pips=0, slip_pips=0))["r"] * legs[0][3] / PIP
+    assert np.allclose(gross - net, 2, atol=0.01)      # le spread enregistré (2 pips) est payé une fois par jambe

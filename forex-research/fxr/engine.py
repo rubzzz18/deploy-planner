@@ -15,6 +15,8 @@ class Costs:
     mult: float = 1.0              # multiplicateur de sensibilité
 
     def spread(self, m: Market) -> np.ndarray:
+        if m.spr is not None:  # spread réel enregistré
+            return m.spr * self.mult
         roll = (m.ny_hour == 16) | (m.ny_hour == 17)
         return np.where(roll, self.rollover_spread_pips, self.spread_pips) * self.mult * PIP
 

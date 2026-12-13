@@ -184,6 +184,8 @@ class TimeOfDayParams:
     stop_atr: float = 1.0
     atr_days: int = 14
     max_gap: int = 5
+    jpy: bool = False            # variante yen : achat depuis utc_start, puis vente
+    utc_start: int = 0           # minute UTC de l'achat (variante yen)
 
 
 def time_of_day_legs(m: Market, p: TimeOfDayParams, start_ts: int):
@@ -197,10 +199,19 @@ def time_of_day_legs(m: Market, p: TimeOfDayParams, start_ts: int):
     for d, a in atr.dropna().items():
         base = int(d) * 1440
         idx = []
-        for t in (p.short_start, p.switch, p.end):
+        for t in ((p.switch if p.jpy else p.short_start), p.switch, p.end):
             i = int(np.searchsorted(key, base + t))
             idx.append(i if i < len(m) and key[i] - (base + t) <= p.max_gap else None)
-        for i0, i1, side in ((idx[0], idx[1], -1), (idx[1], idx[2], 1)):
+        plan = ((idx[0], idx[1], -1), (idx[1], idx[2], 1))
+        if p.jpy:
+            i_buy = None
+            if idx[1] is not None:
+                # dernier passage de l'heure UTC d'achat avant la bascule
+                t = (m.ts[idx[1]] - p.utc_start * 60) // 86400 * 86400 + p.utc_start * 60
+                j = int(np.searchsorted(m.ts, t))
+                i_buy = j if j < idx[1] and m.ts[j] - t <= p.max_gap * 60 else None
+            plan = ((i_buy, idx[1], 1), (idx[1], idx[2], -1))
+        for i0, i1, side in plan:
             if i0 is not None and i1 is not None and m.ts[i0] >= start_ts:
                 legs.append((i0, i1, side, p.stop_atr * a))
     return legs

@@ -177,3 +177,57 @@ la conclusion doit être lue avec cette réserve.
   net est > 0 et le profit factor > 1,0 ; rejetée sinon, sans second essai.
 - Rapportés à titre d'information : résultats par période, par année, par
   jambe, et sensibilité aux frais.
+
+---
+
+# Version 4 — 13 décembre 2026 : autres paires
+
+Écrit et versionné **avant** tout test sur ces paires.
+
+## Données
+
+- Nouvelle source : bougies M1 MetaTrader 5 (courtier Axi), 2007–2025, issues
+  du dépôt public `lxloby/15-minute-quick-win-strategy`, avec le spread
+  enregistré à chaque bougie.
+- Paires disponibles hors EUR/USD : **EUR/JPY, GBP/JPY, CHF/JPY**. Ce sont les
+  seules pour lesquelles un historique long est accessible ; aucune paire
+  majeure en dollar (GBP/USD, USD/JPY…) n'a pu être obtenue.
+- Horloge du courtier corrigée après mesure (heure de Berlin jusqu'au
+  2014-11-22, heure d'Athènes jusqu'à fin 2019, puis New York + 7 h) et vérifiée
+  contre l'historique EUR/USD déjà utilisé (écart médian ≤ 0,7 pip).
+- Développement : 2009-01-01 → 2016-12-31. Validation finale : 2017-01-01 →
+  2025-12-31, jamais chargée avant la sélection.
+- EUR/USD 2019–2025 existe aussi dans cette source et reste en réserve, non
+  utilisé.
+
+## Frais
+
+Spread réel enregistré à chaque bougie, sans commission (compte à spread), plus
+0,2 pip de slippage sur les ordres stop et au marché. 1 pip = 0,01 pour les
+paires en yen. Le reste de la section 2 est inchangé.
+
+## Stratégies (configurations de base inchangées)
+
+- **A. Trend Following** et **C. London Breakout** : règles des sections 3 et 4,
+  sans aucun changement.
+- **D-JPY. Effet horaire**, transposé selon le même principe publié (une devise
+  se déprécie pendant ses propres heures de bureau) :
+  1. Achat à 00:00 UTC (09:00 à Tokyo), clôturé à 03:00 New York.
+  2. Vente à 03:00 New York, clôturée à 11:00 New York.
+  3. Stop, taille et règle de cotation manquante : comme la stratégie D.
+  Grille (81 variantes) : heure d'achat {23:00, 00:00, 01:00 UTC} × bascule
+  {02:00, 03:00, 04:00} × sortie {10:00, 11:00, 12:00} × stop {0,5 ; 1 ; 2}.
+
+## Tests multiples
+
+Neuf tests (3 stratégies × 3 paires). Les critères de la section 6
+s'appliquent, avec un seuil corrigé pour le test contre le hasard :
+p < 0,05 / 9 = 0,0056.
+
+## Sélection et validation
+
+Au plus une combinaison (stratégie, paire) est sélectionnée : parmi celles qui
+remplissent tous les critères, celle dont la statistique t est la plus élevée.
+Elle est exécutée une seule fois sur 2017–2025, configuration de base ;
+validée si R moyen net > 0 et profit factor > 1,0. Si aucune ne passe : arrêt,
+sans validation.
