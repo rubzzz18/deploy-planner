@@ -113,3 +113,44 @@ configuration de base par la meilleure variante.
 - La stratégie sélectionnée est exécutée **une seule fois** sur les données de
   validation, avec la configuration de base. Elle est validée si le R moyen net
   est > 0 et le profit factor > 1,0 ; sinon elle est rejetée, sans second essai.
+
+---
+
+# Version 2 — 13 décembre 2026 : stratégie D (effet horaire)
+
+Ajout écrit et versionné **avant** tout test de cette stratégie. Les sections 1,
+2, 5 (principe), 6 et 7 de la version 1 s'appliquent sans changement. Les
+stratégies A et C restent rejetées et ne sont pas retestées.
+
+C'est la troisième hypothèse testée sur les mêmes données de développement :
+le risque de faux positif augmente d'autant, d'où le maintien du test contre
+le hasard et de la validation finale unique.
+
+## Origine
+
+Règle publiée, reprise telle quelle sans ajustement : vendre EUR/USD pendant la
+journée de bureau européenne, l'acheter pendant la journée américaine
+(QuantRocket, « Exploiting Business Day Patterns in FX Markets », d'après
+Breedon et Ranaldo, 2013). Les heures viennent de la publication, pas de nos
+données.
+
+## Règles (heure de New York, lundi à vendredi)
+
+1. 03:00 : vente au marché. 11:00 : clôture de la vente.
+2. 11:00 : achat au marché. 16:00 : clôture de l'achat.
+3. Chaque jambe est un trade distinct, avec ses propres frais.
+4. Stop loss de protection sur chaque jambe : 1 × l'amplitude journalière
+   moyenne (haut − bas) des 14 jours ouvrés précédents. Pas de take profit.
+5. Taille : 0,5 % du capital risqué à la distance du stop.
+6. Jambe ignorée si aucune cotation n'existe dans les 5 minutes suivant
+   l'heure d'entrée ou de sortie.
+
+## Grille de robustesse (81 variantes, base incluse)
+
+Heure de vente {02:00, 03:00, 04:00} × heure de bascule {10:00, 11:00, 12:00}
+× heure de sortie {15:00, 16:00, 17:00} × stop {0,5 ; 1 ; 2} × amplitude.
+
+## Témoin aléatoire
+
+Mêmes jambes, mêmes heures, mêmes stops et mêmes frais, mais sens tiré à pile
+ou face pour chaque jambe.
