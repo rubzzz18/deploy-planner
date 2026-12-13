@@ -154,3 +154,26 @@ Heure de vente {02:00, 03:00, 04:00} × heure de bascule {10:00, 11:00, 12:00}
 
 Mêmes jambes, mêmes heures, mêmes stops et mêmes frais, mais sens tiré à pile
 ou face pour chaque jambe.
+
+---
+
+# Version 3 — 13 décembre 2026 : validation finale de la stratégie D
+
+Écrit et versionné **avant** l'exécution.
+
+**Écart assumé au protocole.** La stratégie D a été rejetée in-sample sur un
+seul critère (profit factor 1,085 pour un seuil de 1,2). La validation finale
+est lancée quand même, sur décision explicite, parce que les cinq autres
+critères sont remplis. Le seuil a donc été abaissé après avoir vu le résultat :
+la conclusion doit être lue avec cette réserve.
+
+- Stratégie : D, configuration de base, sans aucun changement de règle, de
+  frais ni de paramètre.
+- Données : 2017-01-01 → 2018-12-31, et l'échantillon de mars à septembre 2026
+  (source différente, nature bid ou mid non documentée).
+- Une seule exécution. Les données de validation sont ensuite considérées
+  comme consommées pour toute stratégie future.
+- Verdict, sur l'ensemble des trades des deux périodes : validée si le R moyen
+  net est > 0 et le profit factor > 1,0 ; rejetée sinon, sans second essai.
+- Rapportés à titre d'information : résultats par période, par année, par
+  jambe, et sensibilité aux frais.
