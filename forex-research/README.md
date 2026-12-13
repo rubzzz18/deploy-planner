@@ -29,6 +29,29 @@ de validation (2017–2018, 2026) n'ont pas été utilisées.**
 Détail complet (par année, grilles, sensibilité aux frais) :
 `results/insample.json`.
 
+## Version 2 — stratégie D, effet horaire (2009–2016, frais inclus)
+
+Règle publiée reprise telle quelle : vente EUR/USD de 03:00 à 11:00 (New York),
+achat de 11:00 à 16:00. **Rejetée sur un seul critère (profit factor) ; les
+données de validation n'ont pas été utilisées.**
+
+| | D. Effet horaire | Seuil |
+|---|---|---|
+| Trades | 4 140 | ≥ 300 |
+| R moyen net | +0,012 (t = 1,89) | > 0 |
+| Profit factor | 1,085 | > 1,2 |
+| Drawdown maximal | 9,4 % | < 10 % |
+| Variantes positives | 81 sur 81 | ≥ 70 % |
+| p contre sens aléatoire | < 0,0001 | < 0,05 |
+| Années positives | 8 sur 8 | — |
+| Capital final (départ 1 000 €) | 1 281 € (≈ 3,1 % par an) | — |
+| Gain brut par jambe | +3,15 pips, pour 1,5 pip de frais | — |
+| Frais ×1,5 / ×2 | R moyen +0,006 / −0,002 | — |
+
+L'effet existe et il est stable, mais il est mince : la moitié du gain brut
+part en frais, et des frais doublés l'annulent. Détail :
+`results/insample_v2.json` (`python run_insample_v2.py`).
+
 ## Limites
 
 - Données 2009–2016 seulement pour le développement ; rien entre 2019 et

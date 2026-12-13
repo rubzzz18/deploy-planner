@@ -75,3 +75,28 @@ def test_summary_drawdown():
     assert s["n"] == 4 and s["max_losing_streak"] == 2
     assert abs(s["max_dd_pct"] - (1 - 0.995 ** 2) * 100) < 1e-9
     assert abs(s["profit_factor"] - 1.5) < 1e-9
+
+
+def test_time_of_day_short_then_long():
+    from fxr.strategies import TimeOfDayParams, time_of_day, time_of_day_legs
+    # 20 jours ouvrés plats puis un jour type : baisse de 03:00 à 11:00, hausse de 11:00 à 16:00.
+    days = pd.bdate_range("2015-01-05", periods=21)
+    t, px = [], []
+    for k, d in enumerate(days):
+        mins = pd.date_range(d, periods=1440, freq="min")
+        p = np.full(1440, 1.1000)
+        p[::2] += 0.0050                                   # amplitude journalière de 50 pips
+        if k == 20:
+            p = np.full(1440, 1.1000)
+            p[180:660] = np.linspace(1.1000, 1.0980, 480)  # −20 pips
+            p[660:960] = np.linspace(1.0980, 1.0990, 300)  # +10 pips
+            p[960:] = 1.0990
+        t.append(mins); px.append(p)
+    t = pd.Series(np.concatenate([x.values for x in t])); c = np.concatenate(px)
+    m = from_ny_local(t, c, c, c, c)
+    legs = time_of_day_legs(m, TimeOfDayParams(), 0)
+    last = [g for g in legs if m.ndate[g[0]] == m.ndate[-1]]
+    assert [g[2] for g in last] == [-1, 1] and abs(last[0][3] - 50 * PIP) < 1e-9
+    tr = time_of_day(m, last, ZERO)
+    assert abs(tr["r"][0] - 20 / 50) < 0.01 and abs(tr["r"][1] - 10 / 50) < 0.01
+    assert np.allclose(time_of_day(m, last, ZERO, flip=True)["r"], -tr["r"])

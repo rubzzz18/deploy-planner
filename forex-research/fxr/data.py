@@ -19,9 +19,16 @@ class Market:
     ldate: np.ndarray    # jour civil à Londres (jours depuis 1970-01-01)
     lmin: np.ndarray     # minute du jour à Londres
     ny_hour: np.ndarray  # heure locale à New York
+    ndate: np.ndarray = None  # jour civil à New York
+    nmin: np.ndarray = None   # minute du jour à New York
 
     def __len__(self):
         return len(self.ts)
+
+    @property
+    def nkey(self):
+        """Clé monotone (jour, minute) en heure de New York."""
+        return self.ndate.astype(np.int64) * 1440 + self.nmin
 
     @property
     def lkey(self):
@@ -42,10 +49,12 @@ def from_ny_local(t_naive: pd.Series, o, h, l, c) -> Market:
     lon = _epoch_s(ny.dt.tz_convert("Europe/London").dt.tz_localize(None))
     arr = [np.asarray(x, dtype=np.float64)[ok] for x in (o, h, l, c)]
     ny_hour = ny.dt.hour.to_numpy()
+    nyl = _epoch_s(ny.dt.tz_localize(None))
     keep = np.concatenate([[True], np.diff(ts) > 0])  # retire doublons / retours arrière
-    ts, lon, ny_hour = ts[keep], lon[keep], ny_hour[keep]
+    ts, lon, ny_hour, nyl = ts[keep], lon[keep], ny_hour[keep], nyl[keep]
     o, h, l, c = (a[keep] for a in arr)
-    return Market(ts, o, h, l, c, lon // 86400, (lon % 86400) // 60, ny_hour)
+    return Market(ts, o, h, l, c, lon // 86400, (lon % 86400) // 60, ny_hour,
+                  nyl // 86400, (nyl % 86400) // 60)
 
 
 def load_years(years, data_dir=DEFAULT_DIR) -> Market:

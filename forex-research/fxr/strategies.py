@@ -172,3 +172,48 @@ def trend_random_pool(m: Market, p: TrendParams, costs: Costs, start_ts: int, ri
         _, px, reason = simulate_exit(m, spr, i, side, sl, tp, None, costs.slip)
         rows.append((m.ts[i], side, r_multiple(side, fill, px, risk, costs), risk / PIP, reason))
     return _pack(rows)
+
+
+# --------------------------------------------------------------------------- D
+
+@dataclass(frozen=True)
+class TimeOfDayParams:
+    short_start: int = 3 * 60    # minutes, heure de New York
+    switch: int = 11 * 60
+    end: int = 16 * 60
+    stop_atr: float = 1.0
+    atr_days: int = 14
+    max_gap: int = 5
+
+
+def time_of_day_legs(m: Market, p: TimeOfDayParams, start_ts: int):
+    """Jambes éligibles : (i_entrée, i_sortie, sens prévu, distance de stop)."""
+    key = m.nkey
+    wd = (m.ndate + 3) % 7 <= 4
+    day = pd.DataFrame({"d": m.ndate[wd], "h": m.h[wd], "l": m.l[wd]}).groupby("d").agg(
+        h=("h", "max"), l=("l", "min"))
+    atr = (day["h"] - day["l"]).rolling(p.atr_days).mean().shift(1)
+    legs = []
+    for d, a in atr.dropna().items():
+        base = int(d) * 1440
+        idx = []
+        for t in (p.short_start, p.switch, p.end):
+            i = int(np.searchsorted(key, base + t))
+            idx.append(i if i < len(m) and key[i] - (base + t) <= p.max_gap else None)
+        for i0, i1, side in ((idx[0], idx[1], -1), (idx[1], idx[2], 1)):
+            if i0 is not None and i1 is not None and m.ts[i0] >= start_ts:
+                legs.append((i0, i1, side, p.stop_atr * a))
+    return legs
+
+
+def time_of_day(m: Market, legs, costs: Costs, flip: bool = False):
+    """Exécute les jambes dans le sens prévu (ou dans le sens opposé si flip)."""
+    spr = costs.spread(m)
+    rows = []
+    for i0, i1, side, risk in legs:
+        side = -side if flip else side
+        fill = m.o[i0] + spr[i0] + costs.slip if side > 0 else m.o[i0] - costs.slip
+        sl, tp = fill - side * risk, side * np.inf
+        _, px, reason = simulate_exit(m, spr, i0, side, sl, tp, i1, costs.slip)
+        rows.append((m.ts[i0], side, r_multiple(side, fill, px, risk, costs), risk / PIP, reason))
+    return _pack(rows)
