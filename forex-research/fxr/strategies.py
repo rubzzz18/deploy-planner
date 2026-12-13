@@ -85,6 +85,41 @@ def london_breakout(m: Market, p: LondonParams, costs: Costs, days=None):
     return _pack(rows)
 
 
+def london_limit(m: Market, p: LondonParams, costs: Costs, days=None, through_pips: float = 0.0):
+    """Variante C-L : entrée par ordre limite au niveau de cassure, après retour du prix."""
+    spr = costs.spread(m)
+    buf, thr = p.buffer_pips * PIP, through_pips * PIP
+    rows = []
+    for a, b, e, x, hi, lo in (days if days is not None else london_days(m, p)):
+        up, dn = hi + buf, lo - buf
+        long_hit = m.h[b:e] + spr[b:e] >= up
+        short_hit = m.l[b:e] <= dn
+        il = int(np.argmax(long_hit)) if long_hit.any() else None
+        is_ = int(np.argmax(short_hit)) if short_hit.any() else None
+        if il is None and is_ is None:
+            continue
+        if il is not None and is_ is not None and il == is_:
+            continue
+        risk = _london_risk(hi, lo, p)
+        if is_ is None or (il is not None and il < is_):
+            side, j, level = 1, b + il + 1, up
+            touch = m.l[j:e] + spr[j:e] <= level - thr
+        else:
+            side, j, level = -1, b + is_ + 1, dn
+            touch = m.h[j:e] >= level + thr
+        if not touch.any():
+            continue
+        i = j + int(np.argmax(touch))
+        sl, tp = level - side * risk, level + side * p.tp_r * risk
+        stopped = m.l[i] <= sl if side > 0 else m.h[i] + spr[i] >= sl
+        if stopped:
+            px, reason = sl - side * costs.slip, "sl"
+        else:
+            _, px, reason = simulate_exit(m, spr, i + 1, side, sl, tp, x, costs.slip)
+        rows.append((m.ts[i], side, r_multiple(side, level, px, risk, costs), risk / PIP, reason))
+    return _pack(rows)
+
+
 def london_random_pool(m: Market, p: LondonParams, costs: Costs, n: int, rng, days=None):
     spr = costs.spread(m)
     days = days if days is not None else london_days(m, p)

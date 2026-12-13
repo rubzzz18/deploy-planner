@@ -124,3 +124,17 @@ def test_time_of_day_jpy_variant_and_recorded_spread():
     assert abs(gross[0] - 30) < 0.5 and abs(gross[1] - 20) < 0.5
     net = time_of_day(m, legs, Costs(commission_pips=0, slip_pips=0))["r"] * legs[0][3] / PIP
     assert np.allclose(gross - net, 2, atol=0.01)      # le spread enregistré (2 pips) est payé une fois par jambe
+
+
+def test_london_limit_needs_retest():
+    from fxr.strategies import london_limit
+    asia = 1.1000 + 0.0010 * np.sin(np.linspace(0, 20, 480))
+    flat = np.full(600, 1.1060)
+    straight = np.concatenate([asia, np.linspace(1.1000, 1.1060, 120), flat])      # cassure sans retour
+    assert len(london_limit(market("2015-01-13 19:00", straight), LondonParams(), ZERO)) == 0
+    up = asia.max() + PIP
+    retest = np.concatenate([asia, np.linspace(1.1000, up + 5 * PIP, 40), np.linspace(up + 5 * PIP, up - 2 * PIP, 20),
+                             np.linspace(up - 2 * PIP, 1.1060, 60), flat])          # cassure, retour, puis hausse
+    t = london_limit(market("2015-01-13 19:00", retest), LondonParams(), ZERO)
+    assert len(t) == 1 and t["side"][0] == 1 and t["reason"][0] == "tp" and abs(t["r"][0] - 1.0) < 1e-6
+    assert len(london_limit(market("2015-01-13 19:00", retest), LondonParams(), ZERO, through_pips=5.0)) == 0

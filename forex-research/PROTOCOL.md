@@ -250,3 +250,37 @@ ressortir, ce qui augmente le risque de faux positif.
   rejetée sinon, sans second essai.
 - Rapportés à titre d'information : résultats par année, sensibilité aux
   frais, comparaison au témoin aléatoire.
+
+---
+
+# Version 6 — 13 décembre 2026 : London Breakout avec entrée par ordre limite (EUR/JPY)
+
+Écrit et versionné **avant** tout test de cette variante.
+
+## Règles (C-L)
+
+Identiques à la stratégie C, sauf l'entrée :
+
+1. La cassure est détectée comme dans C (premier côté franchi entre 08:00 et
+   12:00, heure de Londres). Aucun ordre stop n'est exécuté.
+2. À la cassure, un ordre limite est placé au niveau de cassure (haut + 1 pip
+   pour un achat, bas − 1 pip pour une vente), valable jusqu'à 12:00.
+3. L'ordre est exécuté au niveau, sans slippage, dès qu'une bougie **suivante**
+   revient le toucher (ask ≤ niveau pour un achat, bid ≥ niveau pour une vente).
+   S'il n'est pas touché avant 12:00 : pas de trade.
+4. Stop loss, take profit (1R depuis le niveau) et sortie à 16:00 inchangés.
+   Dans la bougie d'exécution, seul le stop peut être touché (hypothèse
+   prudente) ; l'objectif n'est compté qu'à partir de la bougie suivante.
+
+Hypothèse d'exécution sensible, rapportée en plus de la base : exécution
+seulement si le prix dépasse le niveau de 0,5 pip.
+
+## Lecture des résultats
+
+- Développement : EUR/JPY 2009–2016, six critères de la section 6 (grille de
+  24 variantes de C, témoin aléatoire de C).
+- **Il n'existe plus de données de validation vierges pour EUR/JPY** : 2017–2025
+  a déjà servi à la version 5, et c'est son résultat qui motive cette variante.
+  Le chiffre 2017–2025 est donc rapporté **à titre indicatif seulement** ; il
+  ne constitue pas une validation.
+- La variante est comparée à C (ordre stop) sur les mêmes jours et périodes.
