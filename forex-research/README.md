@@ -71,6 +71,27 @@ puis devient négatif (2026) : l'effet a disparu avant même les frais. Les
 données de validation sont maintenant consommées. Détail :
 `results/validation.json`.
 
+## Version 4 — autres paires (2009–2016, spreads réels enregistrés)
+
+Seules paires disponibles avec un historique long : EUR/JPY, GBP/JPY, CHF/JPY.
+**Les neuf combinaisons sont rejetées ; aucune validation n'a été lancée.**
+
+| Paire | Stratégie | Trades | R moyen net | Profit factor | Drawdown | Variantes + | p hasard | Capital final |
+|---|---|---|---|---|---|---|---|---|
+| EUR/JPY | C. London Breakout | 1 698 | +0,057 | 1,18 | 6,7 % | 100 % | < 0,0001 | 1 601 € |
+| EUR/JPY | A. Trend Following | 852 | −0,014 | 0,98 | 20,7 % | 6 % | 0,11 | 923 € |
+| EUR/JPY | D. Effet horaire | 4 139 | −0,012 | 0,92 | 27,6 % | 0 % | 0,29 | 782 € |
+| GBP/JPY | C. London Breakout | 1 817 | −0,028 | 0,92 | 34,6 % | 0 % | 0,019 | 763 € |
+| GBP/JPY | A. Trend Following | 895 | −0,104 | 0,85 | 50,3 % | 2 % | 0,27 | 615 € |
+| GBP/JPY | D. Effet horaire | 4 140 | −0,037 | 0,78 | 54,3 % | 0 % | 0,89 | 465 € |
+| CHF/JPY | C. London Breakout | 1 763 | −0,024 | 0,93 | 26,1 % | 0 % | 0,0045 | 798 € |
+| CHF/JPY | A. Trend Following | 942 | −0,137 | 0,81 | 52,4 % | 0 % | 0,40 | 513 € |
+| CHF/JPY | D. Effet horaire | 4 108 | −0,049 | 0,71 | 64,2 % | 0 % | 0,99 | 359 € |
+
+London Breakout sur EUR/JPY remplit cinq critères sur six et manque le profit
+factor de peu (1,183 pour un seuil de 1,2). Détail :
+`results/pairs_insample.json` (`python run_pairs.py`).
+
 ## Limites
 
 - Données 2009–2016 seulement pour le développement ; rien entre 2019 et
