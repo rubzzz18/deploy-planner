@@ -32,8 +32,8 @@ Détail complet (par année, grilles, sensibilité aux frais) :
 ## Version 2 — stratégie D, effet horaire (2009–2016, frais inclus)
 
 Règle publiée reprise telle quelle : vente EUR/USD de 03:00 à 11:00 (New York),
-achat de 11:00 à 16:00. **Rejetée sur un seul critère (profit factor) ; les
-données de validation n'ont pas été utilisées.**
+achat de 11:00 à 16:00. **Rejetée in-sample sur un seul critère (profit factor), puis rejetée en
+validation finale (voir version 3).**
 
 | | D. Effet horaire | Seuil |
 |---|---|---|
@@ -51,6 +51,25 @@ données de validation n'ont pas été utilisées.**
 L'effet existe et il est stable, mais il est mince : la moitié du gain brut
 part en frais, et des frais doublés l'annulent. Détail :
 `results/insample_v2.json` (`python run_insample_v2.py`).
+
+## Version 3 — validation finale de la stratégie D (hors échantillon)
+
+Lancée malgré le rejet in-sample, par décision explicite (écart noté dans
+PROTOCOL.md). Une seule exécution. **Résultat : rejetée. L'effet horaire n'a
+pas tenu sur les données jamais vues.**
+
+| | 2017–2018 | Mars–sept. 2026 | Ensemble | Seuil |
+|---|---|---|---|---|
+| Trades | 1 036 | 238 | 1 274 | — |
+| R moyen net | −0,019 | −0,067 | −0,028 (t = −2,4) | > 0 |
+| Profit factor | 0,88 | 0,65 | 0,83 | > 1,0 |
+| Gain brut par jambe | +0,26 pip | −2,37 pips | — | — |
+| Capital final (départ 1 000 €) | 906 € | 923 € | 837 € | — |
+
+Le gain brut passe de +3,15 pips par jambe (2009–2016) à +0,26 pip (2017–2018)
+puis devient négatif (2026) : l'effet a disparu avant même les frais. Les
+données de validation sont maintenant consommées. Détail :
+`results/validation.json`.
 
 ## Limites
 
