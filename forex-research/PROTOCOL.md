@@ -231,3 +231,22 @@ remplissent tous les critères, celle dont la statistique t est la plus élevée
 Elle est exécutée une seule fois sur 2017–2025, configuration de base ;
 validée si R moyen net > 0 et profit factor > 1,0. Si aucune ne passe : arrêt,
 sans validation.
+
+---
+
+# Version 5 — 13 décembre 2026 : validation finale de C sur EUR/JPY
+
+Écrit et versionné **avant** l'exécution.
+
+**Écart assumé au protocole**, sur décision explicite : London Breakout sur
+EUR/JPY a été rejetée in-sample sur un seul critère (profit factor 1,183 pour
+un seuil de 1,2). C'est aussi la seule des neuf combinaisons testées à
+ressortir, ce qui augmente le risque de faux positif.
+
+- Stratégie C, configuration de base, frais de la version 4, aucun changement.
+- Données : EUR/JPY, 2017-01-01 → 2025-12-31. Une seule exécution.
+- Les données de validation de GBP/JPY et CHF/JPY ne sont pas chargées.
+- Verdict : validée si le R moyen net est > 0 et le profit factor > 1,0 ;
+  rejetée sinon, sans second essai.
+- Rapportés à titre d'information : résultats par année, sensibilité aux
+  frais, comparaison au témoin aléatoire.
