@@ -116,6 +116,23 @@ statistiquement distinct de zéro (t = 0,93) et disparaît si les frais réels
 dépassent l'hypothèse de 50 %. Années de validation négatives : 2019, 2024.
 Détail : `results/validation_eurjpy.json`.
 
+## Version 6 — London Breakout avec entrée par ordre limite (EUR/JPY)
+
+Ordre limite placé au niveau de cassure, exécuté quand le prix revient le
+toucher. **Résultat : moins bon que l'ordre stop sur les deux périodes ;
+variante rejetée.**
+
+| R moyen net par trade | Ordre stop (C) | Ordre limite (C-L) | Limite, exécution prudente |
+|---|---|---|---|
+| 2009–2016 (développement) | +0,057 (PF 1,18) | +0,023 (PF 1,07) | +0,014 (PF 1,04) |
+| 2017–2025 (indicatif, données déjà vues) | +0,016 (PF 1,05) | −0,005 (PF 0,99) | −0,011 (PF 0,97) |
+
+Le prix revient toucher le niveau dans 94 % des cas : l'ordre limite n'évite
+donc presque aucun trade perdant, mais il manque les 6 % de cassures qui
+partent sans retour, qui sont les meilleures. Il n'économise que le slippage
+d'entrée (0,2 pip), alors que le coût principal est le spread. Détail :
+`results/limit_eurjpy.json` (`python run_limit.py`).
+
 ## Limites
 
 - Données 2009–2016 seulement pour le développement ; rien entre 2019 et
