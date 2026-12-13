@@ -92,6 +92,30 @@ London Breakout sur EUR/JPY remplit cinq critères sur six et manque le profit
 factor de peu (1,183 pour un seuil de 1,2). Détail :
 `results/pairs_insample.json` (`python run_pairs.py`).
 
+## Version 5 — validation finale de London Breakout sur EUR/JPY (2017–2025)
+
+Lancée malgré le rejet in-sample, par décision explicite (écart noté dans
+PROTOCOL.md). Une seule exécution. **Résultat : validée selon le critère fixé
+(R moyen > 0 et profit factor > 1,0), mais avec une marge trop faible pour
+être exploitable.**
+
+| | 2009–2016 (développement) | 2017–2025 (validation) |
+|---|---|---|
+| Trades | 1 698 | 1 959 |
+| R moyen net | +0,057 (t = 3,05) | +0,016 (t = 0,93) |
+| Profit factor | 1,18 | 1,05 |
+| Drawdown maximal | 6,7 % | 16,5 % |
+| Capital final (départ 1 000 €) | 1 601 € | 1 156 € (≈ 1,6 % par an) |
+| R moyen sans frais | +0,089 | +0,063 |
+| p contre entrées aléatoires | < 0,0001 | 0,0003 |
+| Frais ×1,5 | — | R moyen −0,006 (perdante) |
+
+L'avantage avant frais a tenu hors échantillon et reste supérieur au hasard,
+mais les frais en absorbent les trois quarts. Le gain net n'est pas
+statistiquement distinct de zéro (t = 0,93) et disparaît si les frais réels
+dépassent l'hypothèse de 50 %. Années de validation négatives : 2019, 2024.
+Détail : `results/validation_eurjpy.json`.
+
 ## Limites
 
 - Données 2009–2016 seulement pour le développement ; rien entre 2019 et
