@@ -25,9 +25,24 @@ démonstration avant tout usage réel.**
 | Entry2 / Exit2 | 55 / 20 | Canaux du système 2 |
 | AtrPeriod | 20 | Période de N |
 | StopN / AddN / MaxUnits | 2 / 0,5 / 4 | Stop, pas de renforcement, unités maximales |
-| MaxSpreadPoints | 0 | Spread maximal toléré à l'entrée (0 = sans limite) |
+| SpreadMultipleMax | 5 | Entrée refusée si le spread dépasse 5 fois le spread habituel du courtier (0 = désactivé) |
+| MaxSpreadPoints | 0 | Plafond fixe du spread, en points (0 = sans limite) |
+
+## Adaptation au spread
+
+Le programme mesure lui-même le spread habituel du courtier : une valeur par
+minute, lissée sur environ une journée, conservée entre deux redémarrages.
+Aucun chiffre à saisir. Pendant la première heure, aucun filtre n'est appliqué.
+Une entrée ou un renforcement est différé si le spread dépasse 5 fois cette
+habitude ; un signal du système 1 reste valable tant que la cassure est en
+cours et que le prix est au-delà du niveau. Les sorties ne sont jamais
+bloquées.
 
 ## Différences avec le backtest
+
+- Le backtest n'a aucun filtre de spread. Le seuil de 5 fois l'habitude ne doit
+  écarter que les spreads anormaux ; pour reproduire le backtest à
+  l'identique, mettre `SpreadMultipleMax` à 0.
 
 - Le backtest suit des bougies M1 Binance ; le programme réagit à chaque
   cotation du courtier. Les déclenchements se font sur le prix bid ; les achats

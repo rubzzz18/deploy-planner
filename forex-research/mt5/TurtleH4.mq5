@@ -10,7 +10,7 @@
 //|                                                                  |
 //| À utiliser d'abord sur un compte de démonstration.               |
 //+------------------------------------------------------------------+
-#property version   "1.00"
+#property version   "1.10"
 #property strict
 
 #include <Trade/Trade.mqh>
@@ -26,7 +26,8 @@ input double AddN               = 0.5;      // Renforcement tous les x N
 input int    MaxUnits           = 4;        // Nombre maximal d'unités
 input bool   AllowLong          = true;     // Autoriser les achats
 input bool   AllowShort         = true;     // Autoriser les ventes
-input int    MaxSpreadPoints    = 0;        // Spread maximal pour entrer, en points (0 = sans limite)
+input double SpreadMultipleMax  = 5.0;      // Entrée refusée si spread > x fois le spread habituel (0 = désactivé)
+input int    MaxSpreadPoints    = 0;        // Plafond fixe du spread, en points (0 = sans limite)
 input int    SlippagePoints     = 50;       // Écart d'exécution toléré, en points
 input long   Magic              = 20261217; // Identifiant des ordres de ce programme
 
@@ -39,6 +40,11 @@ double   rN = 0, rStop = 0, rNext = 0, rLots = 0;
 int      vSide = 0, vLastWin = -1;          // vLastWin : -1 inconnu, 0 perdante, 1 gagnante
 double   vEntry = 0, vStop = 0;
 datetime lastCloseBar = 0;
+int      pendS1 = 0;                        // signal système 1 en attente d'un spread normal
+// Spread habituel du courtier, mesuré en continu (une mesure par minute, moyenne sur environ un jour)
+double   sprAvg = 0;
+int      sprCount = 0;
+datetime sprBar = 0;
 // Niveaux calculés sur les bougies H4 closes
 datetime levelsBar = 0;
 bool     levelsOk = false;
@@ -64,6 +70,9 @@ void SaveState()
    GlobalVariableSet(Key("vEntry"), vEntry);
    GlobalVariableSet(Key("vStop"), vStop);
    GlobalVariableSet(Key("lastCloseBar"), (double)lastCloseBar);
+   GlobalVariableSet(Key("pendS1"), pendS1);
+   GlobalVariableSet(Key("sprAvg"), sprAvg);
+   GlobalVariableSet(Key("sprCount"), sprCount);
   }
 
 double Load(const string name, const double fallback)
@@ -86,6 +95,9 @@ void LoadState()
    vEntry   = Load("vEntry", 0);
    vStop    = Load("vStop", 0);
    lastCloseBar = (datetime)Load("lastCloseBar", 0);
+   pendS1   = (int)Load("pendS1", 0);
+   sprAvg   = Load("sprAvg", 0);
+   sprCount = (int)Load("sprCount", 0);
   }
 
 //--- positions de ce programme sur ce symbole -----------------------------
@@ -156,11 +168,34 @@ double CalcLots(const double n)
    return NormalizeDouble(MathMin(lots, maxLot), 8);
   }
 
+//--- mesure le spread habituel : une valeur par minute, lissée sur 1 440 minutes
+void TrackSpread(const double bid, const double ask, const datetime m1)
+  {
+   if(m1 == sprBar)
+      return;
+   sprBar = m1;
+   double cur = (ask - bid) / _Point;
+   sprCount++;
+   if(sprCount == 1)
+      sprAvg = cur;
+   else
+      sprAvg += (cur - sprAvg) / MathMin(sprCount, 1440);
+   if(sprCount % 60 == 0)
+     {
+      GlobalVariableSet(Key("sprAvg"), sprAvg);
+      GlobalVariableSet(Key("sprCount"), sprCount);
+     }
+  }
+
+//--- le spread actuel est-il acceptable par rapport à l'habitude du courtier ?
 bool SpreadOk()
   {
-   if(MaxSpreadPoints <= 0)
-      return true;
-   return SymbolInfoInteger(_Symbol, SYMBOL_SPREAD) <= MaxSpreadPoints;
+   double cur = (SymbolInfoDouble(_Symbol, SYMBOL_ASK) - SymbolInfoDouble(_Symbol, SYMBOL_BID)) / _Point;
+   if(MaxSpreadPoints > 0 && cur > MaxSpreadPoints)
+      return false;
+   if(SpreadMultipleMax > 0 && sprCount >= 60 && sprAvg > 0 && cur > SpreadMultipleMax * sprAvg)
+      return false;
+   return true;
   }
 
 //--- ouvre une unité au marché ; renvoie le prix d'exécution dans fill ----
@@ -245,7 +280,8 @@ int OnInit()
       Alert("TurtleH4 : ", open, " position(s) de ce programme existent sans état enregistré. ",
             "Fermez-les à la main ; aucune nouvelle entrée tant qu'elles sont ouvertes.");
    Print("TurtleH4 prêt sur ", _Symbol, ". Position : ", rSide, ", unités : ", rUnits,
-         ", dernière cassure système 1 gagnante : ", vLastWin);
+         ", dernière cassure système 1 gagnante : ", vLastWin,
+         ", spread habituel : ", DoubleToString(sprAvg, 0), " points (", sprCount, " mesures)");
    return INIT_SUCCEEDED;
   }
 
@@ -259,6 +295,7 @@ void OnTick()
       return;
    double bid = tk.bid, ask = tk.ask;
    datetime m1 = iTime(_Symbol, PERIOD_M1, 0);
+   TrackSpread(bid, ask, m1);
    bool rClosed = false, vClosed = false, changed = false;
    int open = CountPositions();
 
@@ -307,6 +344,7 @@ void OnTick()
         {
          vLastWin = (vSide * (bid - vEntry) > 0) ? 1 : 0;
          vSide = 0; vClosed = true; changed = true;
+         pendS1 = 0;
         }
      }
 
@@ -321,15 +359,18 @@ void OnTick()
       if(newS1 != 0)
         {
          vSide = newS1; vEntry = bid; vStop = bid - newS1 * StopN * Ncur; changed = true;
+         pendS1 = (prevWin != 1) ? newS1 : 0;
         }
      }
 
    if(rSide == 0 && !rClosed && lastCloseBar != m1 && open == 0)
      {
       int side = 0, sys = 0;
-      if(newS1 != 0 && prevWin != 1)
+      // Signal système 1 : pris tout de suite, ou dès que le spread redevient normal,
+      // tant que la cassure est en cours et que le prix est encore au-delà du niveau.
+      if(pendS1 != 0 && vSide == pendS1 && ((pendS1 > 0) ? (bid >= vEntry) : (bid <= vEntry)))
         {
-         side = newS1; sys = 1;
+         side = pendS1; sys = 1;
         }
       else
         {
@@ -341,6 +382,10 @@ void OnTick()
       if(side != 0 && SpreadOk())
         {
          double lots = CalcLots(Ncur);
+         if(sys == 1)
+           {
+            pendS1 = 0; changed = true;
+           }
          if(lots > 0)
            {
             rLots = lots; rN = Ncur;
