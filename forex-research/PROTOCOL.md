@@ -284,3 +284,63 @@ seulement si le prix dépasse le niveau de 0,5 pip.
   Le chiffre 2017–2025 est donc rapporté **à titre indicatif seulement** ; il
   ne constitue pas une validation.
 - La variante est comparée à C (ordre stop) sur les mêmes jours et périodes.
+
+---
+
+# Version 7 — 17 décembre 2026 : stratégie Turtle sur Bitcoin et Ethereum
+
+Écrit et versionné **avant** tout test. La stratégie et ses résultats
+2021–2026 viennent d'une source externe ; l'objectif est de les vérifier de
+façon indépendante.
+
+## Données
+
+Bougies M1 BTC/USDT et ETH/USDT (Binance, marché au comptant), août 2017 →
+décembre 2026, dépôts publics `parshant231234-eng/*-Historical-Data`. Ces prix
+ne sont pas ceux du courtier de la source (flux, spread et week-ends peuvent
+différer) : un écart de résultat sur 2021–2026 est donc attendu.
+
+## Deux périodes, deux rôles
+
+- **2021-01-01 → fin des données : réplication.** Période déjà utilisée par la
+  source pour choisir la stratégie et les marchés ; elle ne prouve rien.
+- **2017-09-01 → 2020-12-31 : test indépendant.** Jamais utilisée par la
+  source. C'est elle qui porte le verdict.
+
+## Règles (telles que fournies)
+
+- Bougies H4 calées sur 17:00 New York ; suivi intrabougie sur le M1.
+- N = ATR (Wilder) de 20 bougies H4, pris sur la dernière bougie close à
+  l'entrée, fixe pendant la position. 1 R = 2 N par unité.
+- Système 1 : entrée quand le prix touche le plus haut (achat) ou le plus bas
+  (vente) des 20 bougies H4 closes précédentes ; sortie sur le plus bas (plus
+  haut) des 10 précédentes. Si la cassure précédente du système 1 (prise ou
+  non, suivie sur une unité avec stop 2 N et sortie 10 bougies) était gagnante,
+  le signal est ignoré.
+- Système 2 : quand on est sans position, entrée sur le canal de 55 bougies,
+  sortie sur le canal de 20.
+- Une seule position à la fois. Stop : 2 N depuis la dernière entrée.
+- Renforcement : jusqu'à 4 unités, une de plus à chaque avancée de 0,5 N
+  depuis la dernière entrée ; le stop de toutes les unités suit.
+- Sortie : stop ou canal de sortie, le premier touché. Achats et ventes.
+- Exécution : au niveau, ou à l'ouverture de la bougie M1 si elle l'a déjà
+  dépassé. Dans une même bougie M1, la sortie est testée avant le renforcement.
+- Positions encore ouvertes à la fin : non comptées.
+
+## Frais
+
+Le spread de la source est inconnu. Hypothèse de base : 0,10 % du prix par
+unité, aller-retour. Rapportés aussi : sans frais, 0,20 %, 0,40 %, et la base
+plus 20 % par an de frais de portage sur la durée de détention.
+
+## Verdict (test indépendant uniquement)
+
+Pour chaque actif : total net > 0 R et profit factor > 1,0, frais de base.
+La stratégie est dite « confirmée » si les deux actifs passent, « partiellement
+confirmée » si un seul passe, « non confirmée » sinon. Sont aussi rapportés :
+résultat par année, pire baisse en R, part de positions gagnantes.
+
+## Lecture du risque
+
+Une position complète porte 4 unités. Les résultats en R sont par unité : avec
+x % du capital risqué par unité, la pire baisse en R se multiplie par x %.
