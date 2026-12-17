@@ -133,6 +133,38 @@ partent sans retour, qui sont les meilleures. Il n'économise que le slippage
 d'entrée (0,2 pip), alors que le coût principal est le spread. Détail :
 `results/limit_eurjpy.json` (`python run_limit.py`).
 
+## Version 7 — Turtle H4 sur Bitcoin et Ethereum
+
+Stratégie et résultats 2021–2026 fournis par une source externe ; vérification
+indépendante sur des prix Binance M1 (août 2017 → décembre 2026).
+**Verdict du test indépendant (2017–2020, jamais vu par la source) : confirmée
+sur les deux actifs.**
+
+| Total en R, frais 0,10 % par unité | BTC | ETH |
+|---|---|---|
+| **2017–2020 (test indépendant)** | **+480 R** (PF 2,51) | **+517 R** (PF 2,87) |
+| Positions / unités | 239 / 741 | 227 / 700 |
+| Positions gagnantes | 28 % | 30 % |
+| Pire baisse | −27 R | −26 R |
+| Par année 2017 / 2018 / 2019 / 2020 | +12 / +108 / +149 / +212 | −3 / +217 / +79 / +225 |
+| **2021–2026 (réplication)** | **+408 R** (PF 1,56) | **+369 R** (PF 1,52) |
+| Annoncé par la source | +662 R | +625 R |
+| Positions gagnantes | 22 % | 21 % |
+| Pire baisse | −36 R | −46 R |
+| Par année 2021 → 2026 | −2 / +28 / +168 / +97 / +4 / +113 | −8 / +75 / +41 / +115 / +74 / +73 |
+| 2021–2026 avec frais 0,40 % | +232 R | +235 R |
+| 2021–2026 avec portage 20 % par an | +324 R | +305 R |
+
+Contrôle du simulateur : sur des rendements M1 de Bitcoin mélangés au hasard
+(trois tirages), le total brut est de −75, −85 et +103 R, contre +972 R sur les
+prix réels. Le résultat ne vient donc pas d'un biais du code.
+
+Réserves : les deux actifs ont été choisis a posteriori parmi ceux qui ont le
+plus monté ; le profit factor baisse de 2,5–2,9 à 1,5 entre les deux périodes ;
+2021 et 2025 sont nulles ou négatives ; les prix sont ceux de Binance au
+comptant, pas ceux d'un courtier (spread, week-ends et ventes à découvert
+diffèrent). Détail : `results/turtle.json` (`python run_turtle.py`).
+
 ## Limites
 
 - Données 2009–2016 seulement pour le développement ; rien entre 2019 et
