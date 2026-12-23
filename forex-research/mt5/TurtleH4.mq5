@@ -10,7 +10,7 @@
 //|                                                                  |
 //| À utiliser d'abord sur un compte de démonstration.               |
 //+------------------------------------------------------------------+
-#property version   "1.10"
+#property version   "1.11"
 #property strict
 
 #include <Trade/Trade.mqh>
@@ -162,7 +162,17 @@ double CalcLots(const double n)
    double lots = MathFloor(riskMoney / lossPerLot / step) * step;
    if(lots < minLot)
      {
-      Print("Taille calculée inférieure au minimum du courtier (", minLot, ") : entrée ignorée.");
+      // Un seul message par bougie H4, pas un par tick.
+      static datetime warned = 0;
+      datetime bar = iTime(_Symbol, PERIOD_H4, 0);
+      if(bar != warned)
+        {
+         warned = bar;
+         Print("Entrée ignorée : la taille calculée (", DoubleToString(riskMoney / lossPerLot, 4),
+               " lot) est sous le minimum du courtier (", minLot, "). Risque demandé : ",
+               DoubleToString(riskMoney, 2), ", risque au lot minimum : ",
+               DoubleToString(lossPerLot * minLot, 2), ".");
+        }
       return 0;
      }
    return NormalizeDouble(MathMin(lots, maxLot), 8);
