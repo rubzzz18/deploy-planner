@@ -1,0 +1,343 @@
+{
+ "principale_2020_10": {
+  "base_0.30_portage_20": {
+   "unites": 17193,
+   "total_r": 1866.9,
+   "pire_creux_r": 549.3,
+   "f_0.05": {
+    "capital_final": 2.204,
+    "rendement_annualise_pct": 13.6,
+    "pire_creux_pct": 24.1,
+    "plus_long_creux_mois": 10.1,
+    "risque_ouvert_max_pct": 5.8,
+    "par_annee_pct": {
+     "2020": 2.5,
+     "2021": 55.0,
+     "2022": 6.4,
+     "2023": 18.3,
+     "2024": 10.6,
+     "2025": -0.7,
+     "2026": 0.5
+    }
+   },
+   "f_0.10": {
+    "capital_final": 3.604,
+    "rendement_annualise_pct": 22.9,
+    "pire_creux_pct": 42.9,
+    "plus_long_creux_mois": 10.7,
+    "risque_ouvert_max_pct": 12.26,
+    "par_annee_pct": {
+     "2020": 4.6,
+     "2021": 122.8,
+     "2022": 9.7,
+     "2023": 32.1,
+     "2024": 17.8,
+     "2025": -4.1,
+     "2026": -5.6
+    }
+   },
+   "f_0.20": {
+    "capital_final": 4.852,
+    "rendement_annualise_pct": 28.9,
+    "pire_creux_pct": 68.6,
+    "plus_long_creux_mois": 22.1,
+    "risque_ouvert_max_pct": 33.05,
+    "par_annee_pct": {
+     "2020": 7.7,
+     "2021": 289.9,
+     "2022": 8.2,
+     "2023": 44.4,
+     "2024": 23.3,
+     "2025": -16.5,
+     "2026": -28.2
+    }
+   }
+  },
+  "0.30_sans_portage": {
+   "unites": 17193,
+   "total_r": 2479.4,
+   "pire_creux_r": 520.6,
+   "f_0.05": {
+    "capital_final": 2.965,
+    "rendement_annualise_pct": 19.1,
+    "pire_creux_pct": 23.0,
+    "plus_long_creux_mois": 10.1,
+    "risque_ouvert_max_pct": 5.37,
+    "par_annee_pct": {
+     "2020": 3.4,
+     "2021": 59.6,
+     "2022": 10.9,
+     "2023": 26.1,
+     "2024": 16.0,
+     "2025": 4.0,
+     "2026": 6.4
+    }
+   },
+   "f_0.10": {
+    "capital_final": 6.421,
+    "rendement_annualise_pct": 34.9,
+    "pire_creux_pct": 40.8,
+    "plus_long_creux_mois": 10.1,
+    "risque_ouvert_max_pct": 10.61,
+    "par_annee_pct": {
+     "2020": 6.5,
+     "2021": 135.7,
+     "2022": 19.1,
+     "2023": 49.5,
+     "2024": 29.5,
+     "2025": 5.2,
+     "2026": 5.5
+    }
+   },
+   "f_0.20": {
+    "capital_final": 14.668,
+    "rendement_annualise_pct": 54.1,
+    "pire_creux_pct": 65.3,
+    "plus_long_creux_mois": 10.1,
+    "risque_ouvert_max_pct": 24.13,
+    "par_annee_pct": {
+     "2020": 11.6,
+     "2021": 333.8,
+     "2022": 26.7,
+     "2023": 82.3,
+     "2024": 47.8,
+     "2025": -0.1,
+     "2026": -11.2
+    }
+   }
+  },
+  "0.50_portage_20": {
+   "unites": 17193,
+   "total_r": 969.0,
+   "pire_creux_r": 644.9,
+   "f_0.05": {
+    "capital_final": 1.419,
+    "rendement_annualise_pct": 5.8,
+    "pire_creux_pct": 28.1,
+    "plus_long_creux_mois": 25.4,
+    "risque_ouvert_max_pct": 6.72,
+    "par_annee_pct": {
+     "2020": 1.1,
+     "2021": 48.9,
+     "2022": 0.3,
+     "2023": 7.4,
+     "2024": 2.9,
+     "2025": -7.5,
+     "2026": -8.1
+    }
+   },
+   "f_0.10": {
+    "capital_final": 1.509,
+    "rendement_annualise_pct": 6.8,
+    "pire_creux_pct": 54.1,
+    "plus_long_creux_mois": 54.0,
+    "risque_ouvert_max_pct": 16.64,
+    "par_annee_pct": {
+     "2020": 1.8,
+     "2021": 105.9,
+     "2022": -2.3,
+     "2023": 9.2,
+     "2024": 2.3,
+     "2025": -16.6,
+     "2026": -21.0
+    }
+   },
+   "f_0.20": {
+    "capital_final": 0.876,
+    "rendement_annualise_pct": -2.1,
+    "pire_creux_pct": 87.4,
+    "plus_long_creux_mois": 54.0,
+    "risque_ouvert_max_pct": 68.46,
+    "par_annee_pct": {
+     "2020": 2.2,
+     "2021": 234.6,
+     "2022": -14.0,
+     "2023": -0.3,
+     "2024": -6.6,
+     "2025": -36.6,
+     "2026": -49.5
+    }
+   }
+  }
+ },
+ "variante_2018_06": {
+  "base_0.30_portage_20": {
+   "unites": 20981,
+   "total_r": 3402.5,
+   "pire_creux_r": 549.3,
+   "f_0.05": {
+    "capital_final": 4.605,
+    "rendement_annualise_pct": 19.6,
+    "pire_creux_pct": 24.1,
+    "plus_long_creux_mois": 10.1,
+    "risque_ouvert_max_pct": 6.26,
+    "par_annee_pct": {
+     "2018": 27.7,
+     "2019": 21.6,
+     "2020": 37.9,
+     "2021": 55.0,
+     "2022": 6.4,
+     "2023": 18.3,
+     "2024": 10.6,
+     "2025": -0.7,
+     "2026": 0.5
+    }
+   },
+   "f_0.10": {
+    "capital_final": 14.625,
+    "rendement_annualise_pct": 36.9,
+    "pire_creux_pct": 42.9,
+    "plus_long_creux_mois": 10.7,
+    "risque_ouvert_max_pct": 12.71,
+    "par_annee_pct": {
+     "2018": 60.5,
+     "2019": 44.2,
+     "2020": 83.4,
+     "2021": 122.8,
+     "2022": 9.7,
+     "2023": 32.1,
+     "2024": 17.8,
+     "2025": -4.1,
+     "2026": -5.6
+    }
+   },
+   "f_0.20": {
+    "capital_final": 61.979,
+    "rendement_annualise_pct": 62.1,
+    "pire_creux_pct": 68.6,
+    "plus_long_creux_mois": 22.1,
+    "risque_ouvert_max_pct": 33.51,
+    "par_annee_pct": {
+     "2018": 143.4,
+     "2019": 90.6,
+     "2020": 196.6,
+     "2021": 289.9,
+     "2022": 8.2,
+     "2023": 44.4,
+     "2024": 23.3,
+     "2025": -16.5,
+     "2026": -28.2
+    }
+   }
+  },
+  "0.30_sans_portage": {
+   "unites": 20981,
+   "total_r": 4168.4,
+   "pire_creux_r": 520.6,
+   "f_0.05": {
+    "capital_final": 6.673,
+    "rendement_annualise_pct": 24.9,
+    "pire_creux_pct": 23.0,
+    "plus_long_creux_mois": 10.1,
+    "risque_ouvert_max_pct": 5.71,
+    "par_annee_pct": {
+     "2018": 29.7,
+     "2019": 25.5,
+     "2020": 43.1,
+     "2021": 59.6,
+     "2022": 10.9,
+     "2023": 26.1,
+     "2024": 16.0,
+     "2025": 4.0,
+     "2026": 6.4
+    }
+   },
+   "f_0.10": {
+    "capital_final": 30.12,
+    "rendement_annualise_pct": 49.0,
+    "pire_creux_pct": 40.8,
+    "plus_long_creux_mois": 10.1,
+    "risque_ouvert_max_pct": 10.85,
+    "par_annee_pct": {
+     "2018": 65.4,
+     "2019": 53.3,
+     "2020": 97.1,
+     "2021": 135.7,
+     "2022": 19.1,
+     "2023": 49.5,
+     "2024": 29.5,
+     "2025": 5.2,
+     "2026": 5.5
+    }
+   },
+   "f_0.20": {
+    "capital_final": 247.208,
+    "rendement_annualise_pct": 90.6,
+    "pire_creux_pct": 65.3,
+    "plus_long_creux_mois": 10.1,
+    "risque_ouvert_max_pct": 24.28,
+    "par_annee_pct": {
+     "2018": 157.8,
+     "2019": 114.5,
+     "2020": 240.0,
+     "2021": 333.8,
+     "2022": 26.7,
+     "2023": 82.3,
+     "2024": 47.8,
+     "2025": -0.1,
+     "2026": -11.2
+    }
+   }
+  },
+  "0.50_portage_20": {
+   "unites": 20981,
+   "total_r": 2312.6,
+   "pire_creux_r": 644.9,
+   "f_0.05": {
+    "capital_final": 2.698,
+    "rendement_annualise_pct": 12.3,
+    "pire_creux_pct": 28.1,
+    "plus_long_creux_mois": 25.4,
+    "risque_ouvert_max_pct": 7.45,
+    "par_annee_pct": {
+     "2018": 25.6,
+     "2019": 16.5,
+     "2020": 31.4,
+     "2021": 48.9,
+     "2022": 0.3,
+     "2023": 7.4,
+     "2024": 2.9,
+     "2025": -7.5,
+     "2026": -8.1
+    }
+   },
+   "f_0.10": {
+    "capital_final": 5.084,
+    "rendement_annualise_pct": 21.0,
+    "pire_creux_pct": 54.1,
+    "plus_long_creux_mois": 54.0,
+    "risque_ouvert_max_pct": 17.77,
+    "par_annee_pct": {
+     "2018": 55.3,
+     "2019": 32.5,
+     "2020": 66.7,
+     "2021": 105.9,
+     "2022": -2.3,
+     "2023": 9.2,
+     "2024": 2.3,
+     "2025": -16.6,
+     "2026": -21.0
+    }
+   },
+   "f_0.20": {
+    "capital_final": 7.786,
+    "rendement_annualise_pct": 27.1,
+    "pire_creux_pct": 87.4,
+    "plus_long_creux_mois": 54.0,
+    "risque_ouvert_max_pct": 71.23,
+    "par_annee_pct": {
+     "2018": 128.4,
+     "2019": 61.5,
+     "2020": 146.1,
+     "2021": 234.6,
+     "2022": -14.0,
+     "2023": -0.3,
+     "2024": -6.6,
+     "2025": -36.6,
+     "2026": -49.5
+    }
+   }
+  }
+ },
+ "verdict": "non tenable"
+}

@@ -211,3 +211,24 @@ Verdict selon le critère fixé d'avance : **solide** (9 sur 9 passent, somme
 - L'avantage s'affaiblit : somme des neuf actifs +912 R en 2021, +337 R en
   2023, puis +164 R (2024), +46 R (2025) et +72 R (2026).
 - Biais du survivant et actifs corrélés : voir PROTOCOL.md, version 8.
+
+## Version 9 — portefeuille Turtle sur onze cryptos (26 décembre 2026)
+
+Capital commun, intérêts composés, frais de 0,30 % par unité plus 20 % par an
+de portage, depuis octobre 2020. Détail : `results/turtle_portfolio.json`.
+
+| Risque par unité | Rendement annualisé | Pire creux | Plus long creux | 2021 | 2022 | 2023 | 2024 | 2025 | 2026 |
+|---|---|---|---|---|---|---|---|---|---|
+| 0,05 % | +13,6 % | 24 % | 10 mois | +55 % | +6 % | +18 % | +11 % | −1 % | +1 % |
+| 0,10 % | +22,9 % | 43 % | 11 mois | +123 % | +10 % | +32 % | +18 % | −4 % | −6 % |
+| 0,20 % | +28,9 % | 69 % | 22 mois | +290 % | +8 % | +44 % | +23 % | −17 % | −28 % |
+
+Verdict selon le critère fixé d'avance (0,10 % : creux < 20 % et rendement
+> 5 %) : **non tenable**, le creux atteint 43 %.
+
+- La diversification n'aide presque pas : les cryptos montent et baissent
+  ensemble. Le portefeuille gagne 1 867 R pour un creux de 549 R, soit le même
+  rapport qu'un actif seul.
+- Les deux dernières années sont nulles ou négatives à tous les niveaux de
+  risque. Avec des frais de 0,50 %, 2025 et 2026 perdent 17 % et 21 % à 0,10 %.
+- Le creux est mesuré sur le capital réalisé ; le creux réel est plus profond.
