@@ -558,3 +558,58 @@ Toutes les conditions doivent être réunies :
 Si une condition manque : « rejetée », sans réglage ultérieur. Si toutes
 passent : « candidate », et une validation unique sur la réserve pourra être
 décidée dans une version séparée.
+
+# Version 12 — 26 décembre 2026 : rotation par force relative (cryptos)
+
+Écrite et enregistrée avant tout calcul de cette règle. C'est la douzième
+règle testée dans ce projet : plus on en teste, plus une réussite par hasard
+devient probable. Le seuil statistique ci-dessous en tient compte.
+
+## Idée
+
+Les cryptos qui ont le plus monté récemment par rapport aux autres continuent,
+en moyenne, de faire mieux pendant quelques semaines. La règle ne dit rien sur
+la direction du marché : elle choisit seulement lesquelles détenir.
+
+## Règle
+
+- Univers : les onze actifs des versions 7 à 10, bougies journalières UTC.
+- Chaque dimanche à la clôture : classement par rendement des 28 derniers
+  jours. Les 3 premiers sont retenus, à parts égales.
+- Exécution à l'ouverture du lundi. Frais : 0,25 % du montant échangé.
+- Toujours investi (pas de filtre de marché), pas de levier, pas de vente à
+  découvert.
+
+## Périodes
+
+- Principale : du 2020-11-02 à la fin des données (les onze actifs existent,
+  avec 28 jours d'historique). Récente : depuis le 2024-01-01.
+
+## Références
+
+- Panier : les onze actifs à parts égales, rééquilibrés chaque lundi, mêmes
+  frais.
+- Hasard : 1 000 portefeuilles qui détiennent chaque semaine 3 actifs tirés au
+  sort, mêmes frais. La valeur p est la part de ces portefeuilles qui
+  finissent au moins aussi haut que la règle.
+
+## Verdict
+
+« Validée » si les quatre conditions sont réunies :
+
+1. Période principale : valeur finale supérieure à celle du panier.
+2. Période principale : valeur p face au hasard inférieure à 0,004 (seuil de
+   0,05 divisé par douze règles testées).
+3. Période récente : valeur finale supérieure à celle du panier.
+4. Solidité : sur les 12 variantes (durée 14, 28, 56 ou 84 jours × 2, 3 ou
+   4 actifs retenus), au moins 9 finissent au-dessus du panier sur la période
+   principale.
+
+Sinon « rejetée ».
+
+## Limites connues d'avance
+
+- Même validée, la règle resterait entièrement exposée aux baisses du marché
+  des cryptos : elle ne mesure que la qualité de la sélection.
+- Onze actifs seulement, tous survivants ; les études publiées portent sur des
+  centaines d'actifs.
