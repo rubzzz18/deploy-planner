@@ -399,3 +399,50 @@ part de positions gagnantes, nombre d'années positives.
   neuf preuves indépendantes.
 - Prix Binance spot, pas ceux d'un courtier ; les spreads réels sur ces actifs
   peuvent dépasser 0,30 %.
+
+# Version 9 — 26 décembre 2026 : portefeuille Turtle sur onze cryptos
+
+Écrite et enregistrée avant tout calcul de portefeuille.
+
+## Question
+
+Répartir le risque sur plusieurs cryptos, avec un risque plus petit sur
+chacune, réduit-il assez les creux pour rendre la stratégie supportable ?
+
+## Statut de ce test
+
+Les résultats par actif (versions 7 et 8) sont déjà connus. Ce test n'apporte
+donc pas une preuve nouvelle que la stratégie gagne : il mesure seulement
+comment les gains et les pertes se combinent. Pour ne rien choisir après coup,
+les onze actifs sont tous gardés, y compris les plus faibles (LTC, DOT).
+
+## Construction
+
+- Actifs : BTC, ETH, SOL, XRP, BNB, ADA, LTC, DOGE, LINK, AVAX, DOT. Règles
+  Turtle de la version 7, inchangées, appliquées séparément à chaque actif.
+- Période principale : du 2020-10-01 (les onze actifs existent) à la fin des
+  données. Variante rapportée : depuis 2018-06-01, chaque actif entrant quand
+  ses données commencent.
+- Capital commun, intérêts composés. Chaque unité risque f % du capital
+  réalisé au moment de son entrée ; son résultat est ajouté au capital à sa
+  clôture.
+- Frais de base : 0,30 % du prix par unité plus 20 % par an de portage.
+  Rapporté aussi : 0,30 % sans portage, et 0,50 % avec portage.
+- f testés : 0,05 %, 0,10 % (principal), 0,20 %.
+
+## Verdict (période principale, f = 0,10 %, frais de base)
+
+Le portefeuille est dit « tenable » si le pire creux est inférieur à 20 % du
+capital et le rendement annualisé supérieur à 5 %. Sinon « non tenable ».
+
+Rapportés aussi : résultat par année civile, durée du plus long creux, risque
+ouvert maximal (somme des risques des unités ouvertes en même temps, en % du
+capital), et le même calcul en R sans intérêts composés.
+
+## Limites connues d'avance
+
+- Le creux est mesuré sur le capital réalisé (à la clôture des unités). Le
+  creux réel en cours de position est plus profond.
+- Les tailles minimales des courtiers sont ignorées : avec un petit capital,
+  un risque de 0,10 % par unité peut être impossible à exécuter.
+- Biais du survivant, prix Binance spot, comme en version 8.
