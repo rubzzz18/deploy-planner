@@ -672,3 +672,58 @@ Sinon « rejetée ».
 - Creux mesurés sur des moyennes mensuelles : les creux réels au jour le jour
   sont plus profonds, pour la règle comme pour la référence.
 - Ce n'est pas un robot de trading : une décision par mois.
+
+# Version 14 — 26 décembre 2026 : la règle des 10 mois hors des États-Unis
+
+Écrite et enregistrée avant tout calcul. Quatorzième test du projet.
+
+## Question
+
+La version 13 a montré, sur le seul marché américain, que la règle des 10 mois
+réduit les grandes baisses. Est-ce vrai ailleurs, ou est-ce propre au marché
+qui a le mieux réussi au monde ?
+
+## Données
+
+Cours journaliers de huit indices nationaux hors États-Unis, tous ceux que
+contient le dépôt `roman807/Predicting-Stock-Market-Crashes` (source Yahoo
+Finance) : DAX (Allemagne, depuis 1987), Nikkei 225 (Japon, 1965), Hang Seng
+(Hong Kong, 1986), SMI (Suisse, 1990), Sensex (Inde, 1997), Bovespa (Brésil,
+1993), IPC (Mexique, 1991), SSE (Chine, 1995). Fin des données : automne 2018.
+Seule la qualité des fichiers a été regardée avant d'écrire ce texte (dates,
+trous, sauts de cours) ; aucun indice n'est écarté.
+
+## Règle
+
+- À la dernière clôture de chaque mois : si elle dépasse la moyenne des dix
+  dernières clôtures de fin de mois (celle-ci comprise), position « actions »,
+  sinon « liquidités » à 0 %.
+- Exécution à la clôture du premier jour de bourse du mois suivant.
+- Frais : 0,20 % du capital à chaque changement. Valeur suivie chaque jour.
+- Monnaie locale, sans dividendes (sauf le DAX, qui les inclut), pour la règle
+  comme pour la référence « acheter et garder ».
+
+## Verdict
+
+Un indice « passe » si, sur toute son histoire, le pire creux de la règle est
+inférieur à 60 % de celui de la référence et si son rendement annualisé divisé
+par le pire creux est supérieur à celui de la référence.
+
+« Confirmée hors États-Unis » si les trois conditions sont réunies :
+
+1. Au moins 6 indices sur 8 passent.
+2. Sur 2007–2018 (après publication de la règle), le pire creux de la règle
+   est inférieur à 60 % de celui de la référence pour au moins 6 indices sur 8.
+3. Solidité : la condition 1 tient aussi pour au moins trois des quatre durées
+   6, 8, 12 et 14 mois.
+
+Sinon « non confirmée ».
+
+## Limites connues d'avance
+
+- Sans dividendes, la référence est plus pénalisée que la règle (elle est
+  investie tout le temps) : la comparaison des rendements avantage un peu la
+  règle. Les creux, eux, sont peu touchés.
+- Liquidités à 0 % en monnaie locale : très sévère dans les pays à forte
+  inflation (Brésil, Mexique, Inde), où cela avantage la référence.
+- Les données s'arrêtent en 2018.
