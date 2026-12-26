@@ -613,3 +613,62 @@ Sinon « rejetée ».
   des cryptos : elle ne mesure que la qualité de la sélection.
 - Onze actifs seulement, tous survivants ; les études publiées portent sur des
   centaines d'actifs.
+
+# Version 13 — 26 décembre 2026 : filtre de tendance mensuel sur les actions américaines
+
+Écrite et enregistrée avant tout calcul. Treizième règle testée du projet.
+
+## Idée et statut
+
+Règle publiée par Mebane Faber en 2007 : rester investi en actions seulement
+quand l'indice est au-dessus de sa moyenne de 10 mois. Je connais sa réputation
+(elle réduit les grandes baisses, au prix d'un rendement souvent inférieur en
+marché haussier) : ce test est une vérification avec nos frais et notre
+méthode, pas une découverte. La période postérieure à la publication (depuis
+2007) est la seule vraiment « jamais vue » par son auteur.
+
+## Données
+
+S&P 500 mensuel de Robert Shiller, 1871–2026, avec dividendes
+(dépôt `datasets/s-and-p-500`). Les prix sont des moyennes mensuelles : pour
+qu'aucune information future ne soit utilisée, la décision prise avec le mois
+m est exécutée au prix moyen du mois m+1 et porte sur le rendement de m+1 à
+m+2. Le dernier mois, provisoire, est écarté.
+
+## Règle
+
+- Indice de rendement total : prix plus un douzième du dividende annuel
+  chaque mois (dividende manquant : dernière valeur connue).
+- Fin du mois m : si le prix dépasse la moyenne des 10 derniers prix
+  mensuels (m compris), position « actions », sinon « liquidités ».
+- Liquidités rémunérées à 0 % (hypothèse prudente). Rapporté aussi, pour
+  information : liquidités au taux long de la série.
+- Frais : 0,20 % du capital à chaque changement de position.
+- Résultats en valeur nominale, suivis chaque mois.
+
+## Périodes
+
+Complète : 1872 à 2026. Après publication : 2007 à 2026. Rapporté aussi par
+tranches (1872–1925, 1926–1969, 1970–2006).
+
+## Verdict
+
+« Validée » si les quatre conditions sont réunies, face à « acheter et garder »
+le même indice :
+
+1. Période complète : pire creux inférieur à 60 % de celui de la référence.
+2. Période complète : rendement annualisé divisé par le pire creux supérieur
+   à celui de la référence.
+3. Après publication : pire creux inférieur à 60 % de celui de la référence,
+   et rendement annualisé au moins égal à la moitié de celui de la référence.
+4. Solidité : les conditions 1 à 3 tiennent pour au moins quatre des cinq
+   durées 6, 8, 10, 12 et 14 mois.
+
+Sinon « rejetée ».
+
+## Limites connues d'avance
+
+- Un seul marché, celui qui a le mieux réussi au monde sur la période.
+- Creux mesurés sur des moyennes mensuelles : les creux réels au jour le jour
+  sont plus profonds, pour la règle comme pour la référence.
+- Ce n'est pas un robot de trading : une décision par mois.
