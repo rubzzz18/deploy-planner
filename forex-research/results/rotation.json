@@ -1,0 +1,121 @@
+{
+ "principale": {
+  "regle": {
+   "valeur_finale": 3.633,
+   "rendement_annualise_pct": 23.5,
+   "pire_creux_pct": 89.8,
+   "par_annee_pct": {
+    "2020": 83.8,
+    "2021": 1068.1,
+    "2022": -74.7,
+    "2023": 230.7,
+    "2024": 33.4,
+    "2025": -42.2,
+    "2026": -73.7
+   }
+  },
+  "panier": {
+   "valeur_finale": 8.99,
+   "rendement_annualise_pct": 43.3,
+   "pire_creux_pct": 80.5,
+   "par_annee_pct": {
+    "2020": 54.9,
+    "2021": 1333.9,
+    "2022": -72.0,
+    "2023": 145.6,
+    "2024": 93.0,
+    "2025": -35.5,
+    "2026": -52.7
+   }
+  },
+  "hasard": {
+   "mediane": 1.935,
+   "p95": 7.904,
+   "valeur_p": 0.242
+  }
+ },
+ "recente": {
+  "regle": {
+   "valeur_finale": 0.202,
+   "rendement_annualise_pct": -41.9,
+   "pire_creux_pct": 89.8,
+   "par_annee_pct": {
+    "2024": 33.3,
+    "2025": -42.2,
+    "2026": -73.7
+   }
+  },
+  "panier": {
+   "valeur_finale": 0.587,
+   "rendement_annualise_pct": -16.6,
+   "pire_creux_pct": 77.9,
+   "par_annee_pct": {
+    "2024": 92.5,
+    "2025": -35.5,
+    "2026": -52.7
+   }
+  },
+  "hasard": {
+   "mediane": 0.319,
+   "p95": 0.609,
+   "valeur_p": 0.885
+  }
+ },
+ "variantes_regle_vs_panier": {
+  "14j_top2": [
+   0.862,
+   6.515
+  ],
+  "14j_top3": [
+   1.451,
+   6.515
+  ],
+  "14j_top4": [
+   3.811,
+   6.515
+  ],
+  "28j_top2": [
+   0.749,
+   6.515
+  ],
+  "28j_top3": [
+   2.385,
+   6.515
+  ],
+  "28j_top4": [
+   2.694,
+   6.515
+  ],
+  "56j_top2": [
+   1.612,
+   6.515
+  ],
+  "56j_top3": [
+   3.768,
+   6.515
+  ],
+  "56j_top4": [
+   3.264,
+   6.515
+  ],
+  "84j_top2": [
+   1.839,
+   6.515
+  ],
+  "84j_top3": [
+   6.153,
+   6.515
+  ],
+  "84j_top4": [
+   5.605,
+   6.515
+  ]
+ },
+ "conditions": {
+  "bat_le_panier": false,
+  "valeur_p_sous_0.004": false,
+  "recent_bat_le_panier": false,
+  "solidite_9_sur_12": false
+ },
+ "verdict": "rejetee"
+}

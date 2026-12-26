@@ -275,3 +275,19 @@ positions). Les neuf variantes sont négatives, cinq années sur huit aussi. Le
 simulateur donne +0,013 R ± 0,024 sur des prix aléatoires : le résultat n'est
 pas dû à un biais de calcul. La réserve de données (EUR/USD 2019–2025, GBP/JPY
 et CHF/JPY 2017–2025) n'a pas été touchée.
+
+## Version 12 — rotation par force relative sur les cryptos (26 décembre 2026)
+
+Chaque lundi, détenir à parts égales les 3 cryptos (sur 11) qui ont le plus
+monté sur 28 jours ; frais de 0,25 %. Détail : `results/rotation.json`.
+
+| Période | Règle | Panier des 11 | 3 actifs au hasard (médiane) | Valeur p |
+|---|---|---|---|---|
+| Nov. 2020 → déc. 2026 | ×3,63 (creux 90 %) | ×8,99 (creux 81 %) | ×1,94 | 0,24 |
+| Janv. 2024 → déc. 2026 | ×0,20 | ×0,59 | ×0,32 | 0,89 |
+
+Verdict : **rejetée**, aucune des quatre conditions n'est remplie. La règle
+fait moins bien que le simple panier, elle n'est pas distinguable d'un tirage
+au sort, et aucune des 12 variantes ne bat le panier. Sur la période récente,
+elle perd 80 % : choisir les cryptos les plus fortes revient à acheter au plus
+haut juste avant les rechutes.
