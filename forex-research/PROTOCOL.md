@@ -505,3 +505,56 @@ est 100 jours, les autres ne servent qu'à la condition 4.
 - Biais du survivant (actifs encore cotés et devenus grands).
 - Le gain d'une règle en achat simple dépend d'abord de la hausse des cryptos
   elles-mêmes ; le test mesure surtout si le filtre protège des grandes baisses.
+
+# Version 11 — 26 décembre 2026 : retour à la moyenne journalier sur le Forex
+
+Écrite et enregistrée avant tout calcul de cette règle.
+
+## Idée
+
+Toutes les règles testées jusqu'ici pariaient sur la poursuite d'un mouvement.
+Celle-ci parie l'inverse : après un écart extrême par rapport à sa moyenne, une
+paire de devises tend à y revenir. Peu de positions, tenues quelques jours.
+
+## Données
+
+Bougies M1 Axi avec spread enregistré (version 4), paires EUR/USD, EUR/JPY,
+GBP/JPY, CHF/JPY. Bougies journalières se terminant à 17:00 New York.
+
+- Sélection : 2009–2016, les quatre paires (2008 sert au calcul des moyennes).
+- Réserve jamais utilisée, gardée pour une éventuelle validation : EUR/USD
+  2019–2025, GBP/JPY et CHF/JPY 2017–2025. Non touchée par cette version.
+
+## Règle
+
+- z = (clôture − moyenne des 20 dernières clôtures) / écart-type des 20.
+- À la clôture d'un jour, sans position : z < −2 → achat ; z > +2 → vente.
+- Exécution au marché deux heures après le début du jour suivant (19:00 New
+  York), pour éviter l'écart élargi du changement de jour.
+- Stop à 3 × ATR(14 jours) du prix d'entrée. 1 R = 3 ATR.
+- Sortie : à la clôture d'un jour où z a retraversé zéro, ou au bout de
+  10 jours de détention ; exécutée au marché à 19:00 New York le jour suivant.
+  Ou stop, s'il est touché avant.
+- Une position à la fois par paire.
+
+## Frais
+
+Spread enregistré à chaque minute, glissement de 0,2 pip sur les ordres au
+marché et les stops, pas de commission (comme en version 4). Les frais de
+portage ne sont pas dans les données : une variante retire 1 pip par nuit de
+détention. Rapporté aussi : spread × 1,5.
+
+## Critères de sélection (2009–2016, quatre paires réunies)
+
+Toutes les conditions doivent être réunies :
+
+1. Au moins 200 positions.
+2. Résultat moyen net > 0 R et profit factor > 1,2.
+3. Résultat moyen > 0 R sur au moins trois des quatre paires.
+4. Résultat moyen > 0 R dans la variante à 1 pip par nuit.
+5. Solidité : résultat moyen > 0 R pour au moins 7 des 9 variantes
+   (moyenne sur 15, 20 ou 30 jours × seuil 1,5, 2 ou 2,5).
+
+Si une condition manque : « rejetée », sans réglage ultérieur. Si toutes
+passent : « candidate », et une validation unique sur la réserve pourra être
+décidée dans une version séparée.
