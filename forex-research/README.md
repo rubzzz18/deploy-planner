@@ -254,3 +254,24 @@ Le creux du portefeuille principal vient en grande partie de sa
 concentration : sans rééquilibrage, les parts qui ont le plus monté en 2021
 pèsent presque tout le portefeuille quand elles rechutent. La construction
 était fixée d'avance ; elle n'est pas modifiée après coup.
+
+## Version 11 — retour à la moyenne journalier sur le Forex (26 décembre 2026)
+
+Achat quand le prix est à plus de 2 écarts-types sous sa moyenne de 20 jours,
+vente dans le cas inverse, sortie au retour à la moyenne ou après 10 jours,
+stop à 3 ATR. EUR/USD, EUR/JPY, GBP/JPY, CHF/JPY, 2009–2016, spreads
+enregistrés. Détail : `results/meanrev_insample.json`.
+
+| Paire | Positions | Gagnantes | Résultat moyen | PF | Total |
+|---|---|---|---|---|---|
+| EUR/USD | 97 | 53 % | +0,004 R | 1,02 | +0,4 R |
+| EUR/JPY | 101 | 48 % | −0,056 R | 0,81 | −5,6 R |
+| GBP/JPY | 96 | 49 % | −0,132 R | 0,61 | −12,7 R |
+| CHF/JPY | 104 | 52 % | −0,026 R | 0,91 | −2,7 R |
+| Ensemble | 398 | 50 % | −0,052 R | 0,83 | −20,6 R |
+
+Verdict : **rejetée**. Une seule condition sur cinq est remplie (le nombre de
+positions). Les neuf variantes sont négatives, cinq années sur huit aussi. Le
+simulateur donne +0,013 R ± 0,024 sur des prix aléatoires : le résultat n'est
+pas dû à un biais de calcul. La réserve de données (EUR/USD 2019–2025, GBP/JPY
+et CHF/JPY 2017–2025) n'a pas été touchée.
