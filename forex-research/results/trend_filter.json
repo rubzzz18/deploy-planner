@@ -1,0 +1,1485 @@
+{
+ "moyenne_50": {
+  "base_0.25": {
+   "principal": {
+    "valeur_finale": 23.826,
+    "rendement_annualise_pct": 66.6,
+    "pire_creux_pct": 67.2,
+    "rendement_sur_creux": 0.99,
+    "par_annee_pct": {
+     "2020": 48.0,
+     "2021": 987.4,
+     "2022": -42.6,
+     "2023": 155.0,
+     "2024": 55.4,
+     "2025": -23.7,
+     "2026": -14.7
+    },
+    "transactions_par_actif_par_an": 22.7
+   },
+   "principal_reference": {
+    "valeur_finale": 6.506,
+    "rendement_annualise_pct": 35.2,
+    "pire_creux_pct": 85.8,
+    "rendement_sur_creux": 0.41,
+    "par_annee_pct": {
+     "2020": 60.4,
+     "2021": 1076.9,
+     "2022": -74.6,
+     "2023": 112.7,
+     "2024": 129.9,
+     "2025": -41.7,
+     "2026": -52.4
+    },
+    "transactions_par_actif_par_an": 0.2
+   },
+   "recent": {
+    "valeur_finale": 1.233,
+    "rendement_annualise_pct": 7.3,
+    "pire_creux_pct": 50.4,
+    "rendement_sur_creux": 0.15,
+    "par_annee_pct": {
+     "2024": 50.3,
+     "2025": -14.8,
+     "2026": -3.7
+    },
+    "transactions_par_actif_par_an": 24.5
+   },
+   "recent_reference": {
+    "valeur_finale": 0.658,
+    "rendement_annualise_pct": -13.2,
+    "pire_creux_pct": 75.3,
+    "rendement_sur_creux": -0.17,
+    "par_annee_pct": {
+     "2024": 87.0,
+     "2025": -29.0,
+     "2026": -50.5
+    },
+    "transactions_par_actif_par_an": 0.3
+   },
+   "btc_eth_long": {
+    "valeur_finale": 37.682,
+    "rendement_annualise_pct": 49.5,
+    "pire_creux_pct": 60.6,
+    "rendement_sur_creux": 0.82,
+    "par_annee_pct": {
+     "2017": 55.1,
+     "2018": -24.9,
+     "2019": 25.9,
+     "2020": 287.7,
+     "2021": 160.4,
+     "2022": -40.0,
+     "2023": 78.8,
+     "2024": 42.2,
+     "2025": 40.7,
+     "2026": 18.5
+    },
+    "transactions_par_actif_par_an": 18.7
+   },
+   "btc_eth_long_reference": {
+    "valeur_finale": 4.114,
+    "rendement_annualise_pct": 17.0,
+    "pire_creux_pct": 88.9,
+    "rendement_sur_creux": 0.19,
+    "par_annee_pct": {
+     "2017": 55.1,
+     "2018": -78.0,
+     "2019": 51.2,
+     "2020": 351.1,
+     "2021": 185.1,
+     "2022": -66.3,
+     "2023": 115.1,
+     "2024": 79.8,
+     "2025": -8.4,
+     "2026": -48.0
+    },
+    "transactions_par_actif_par_an": 0.1
+   }
+  },
+  "0.10": {
+   "principal": {
+    "valeur_finale": 28.943,
+    "rendement_annualise_pct": 71.9,
+    "pire_creux_pct": 64.6,
+    "rendement_sur_creux": 1.11,
+    "par_annee_pct": {
+     "2020": 49.1,
+     "2021": 1012.3,
+     "2022": -40.4,
+     "2023": 162.7,
+     "2024": 60.3,
+     "2025": -21.1,
+     "2026": -11.8
+    },
+    "transactions_par_actif_par_an": 22.7
+   },
+   "principal_reference": {
+    "valeur_finale": 6.516,
+    "rendement_annualise_pct": 35.2,
+    "pire_creux_pct": 85.8,
+    "rendement_sur_creux": 0.41,
+    "par_annee_pct": {
+     "2020": 60.6,
+     "2021": 1076.9,
+     "2022": -74.6,
+     "2023": 112.7,
+     "2024": 129.9,
+     "2025": -41.7,
+     "2026": -52.4
+    },
+    "transactions_par_actif_par_an": 0.2
+   },
+   "recent": {
+    "valeur_finale": 1.363,
+    "rendement_annualise_pct": 11.0,
+    "pire_creux_pct": 47.4,
+    "rendement_sur_creux": 0.23,
+    "par_annee_pct": {
+     "2024": 56.1,
+     "2025": -11.7,
+     "2026": -1.1
+    },
+    "transactions_par_actif_par_an": 24.5
+   },
+   "recent_reference": {
+    "valeur_finale": 0.659,
+    "rendement_annualise_pct": -13.1,
+    "pire_creux_pct": 75.3,
+    "rendement_sur_creux": -0.17,
+    "par_annee_pct": {
+     "2024": 87.2,
+     "2025": -29.0,
+     "2026": -50.5
+    },
+    "transactions_par_actif_par_an": 0.3
+   },
+   "btc_eth_long": {
+    "valeur_finale": 48.388,
+    "rendement_annualise_pct": 53.7,
+    "pire_creux_pct": 59.3,
+    "rendement_sur_creux": 0.9,
+    "par_annee_pct": {
+     "2017": 55.3,
+     "2018": -23.2,
+     "2019": 30.3,
+     "2020": 297.9,
+     "2021": 168.9,
+     "2022": -38.3,
+     "2023": 84.0,
+     "2024": 46.8,
+     "2025": 44.7,
+     "2026": 20.6
+    },
+    "transactions_par_actif_par_an": 18.7
+   },
+   "btc_eth_long_reference": {
+    "valeur_finale": 4.12,
+    "rendement_annualise_pct": 17.0,
+    "pire_creux_pct": 88.9,
+    "rendement_sur_creux": 0.19,
+    "par_annee_pct": {
+     "2017": 55.3,
+     "2018": -78.0,
+     "2019": 51.2,
+     "2020": 351.1,
+     "2021": 185.1,
+     "2022": -66.3,
+     "2023": 115.1,
+     "2024": 79.8,
+     "2025": -8.4,
+     "2026": -48.0
+    },
+    "transactions_par_actif_par_an": 0.1
+   }
+  },
+  "0.50": {
+   "principal": {
+    "valeur_finale": 17.234,
+    "rendement_annualise_pct": 58.1,
+    "pire_creux_pct": 71.6,
+    "rendement_sur_creux": 0.81,
+    "par_annee_pct": {
+     "2020": 46.2,
+     "2021": 947.3,
+     "2022": -46.0,
+     "2023": 142.7,
+     "2024": 47.5,
+     "2025": -27.8,
+     "2026": -19.4
+    },
+    "transactions_par_actif_par_an": 22.7
+   },
+   "principal_reference": {
+    "valeur_finale": 6.49,
+    "rendement_annualise_pct": 35.1,
+    "pire_creux_pct": 85.8,
+    "rendement_sur_creux": 0.41,
+    "par_annee_pct": {
+     "2020": 60.0,
+     "2021": 1076.9,
+     "2022": -74.6,
+     "2023": 112.7,
+     "2024": 129.9,
+     "2025": -41.7,
+     "2026": -52.4
+    },
+    "transactions_par_actif_par_an": 0.2
+   },
+   "recent": {
+    "valeur_finale": 1.045,
+    "rendement_annualise_pct": 1.5,
+    "pire_creux_pct": 55.1,
+    "rendement_sur_creux": 0.03,
+    "par_annee_pct": {
+     "2024": 41.1,
+     "2025": -19.6,
+     "2026": -7.9
+    },
+    "transactions_par_actif_par_an": 24.5
+   },
+   "recent_reference": {
+    "valeur_finale": 0.656,
+    "rendement_annualise_pct": -13.3,
+    "pire_creux_pct": 75.3,
+    "rendement_sur_creux": -0.18,
+    "par_annee_pct": {
+     "2024": 86.5,
+     "2025": -29.0,
+     "2026": -50.5
+    },
+    "transactions_par_actif_par_an": 0.3
+   },
+   "btc_eth_long": {
+    "valeur_finale": 24.827,
+    "rendement_annualise_pct": 42.7,
+    "pire_creux_pct": 62.7,
+    "rendement_sur_creux": 0.68,
+    "par_annee_pct": {
+     "2017": 54.7,
+     "2018": -27.6,
+     "2019": 19.0,
+     "2020": 271.0,
+     "2021": 146.9,
+     "2022": -42.7,
+     "2023": 70.5,
+     "2024": 34.8,
+     "2025": 34.4,
+     "2026": 14.9
+    },
+    "transactions_par_actif_par_an": 18.7
+   },
+   "btc_eth_long_reference": {
+    "valeur_finale": 4.104,
+    "rendement_annualise_pct": 16.9,
+    "pire_creux_pct": 88.9,
+    "rendement_sur_creux": 0.19,
+    "par_annee_pct": {
+     "2017": 54.7,
+     "2018": -78.0,
+     "2019": 51.2,
+     "2020": 351.1,
+     "2021": 185.1,
+     "2022": -66.3,
+     "2023": 115.1,
+     "2024": 79.8,
+     "2025": -8.4,
+     "2026": -48.0
+    },
+    "transactions_par_actif_par_an": 0.1
+   }
+  }
+ },
+ "moyenne_75": {
+  "base_0.25": {
+   "principal": {
+    "valeur_finale": 14.252,
+    "rendement_annualise_pct": 53.3,
+    "pire_creux_pct": 80.3,
+    "rendement_sur_creux": 0.66,
+    "par_annee_pct": {
+     "2020": 51.3,
+     "2021": 1020.7,
+     "2022": -45.5,
+     "2023": 61.4,
+     "2024": 22.3,
+     "2025": -18.3,
+     "2026": -4.3
+    },
+    "transactions_par_actif_par_an": 18.2
+   },
+   "principal_reference": {
+    "valeur_finale": 6.506,
+    "rendement_annualise_pct": 35.2,
+    "pire_creux_pct": 85.8,
+    "rendement_sur_creux": 0.41,
+    "par_annee_pct": {
+     "2020": 60.4,
+     "2021": 1076.9,
+     "2022": -74.6,
+     "2023": 112.7,
+     "2024": 129.9,
+     "2025": -41.7,
+     "2026": -52.4
+    },
+    "transactions_par_actif_par_an": 0.2
+   },
+   "recent": {
+    "valeur_finale": 1.159,
+    "rendement_annualise_pct": 5.1,
+    "pire_creux_pct": 45.3,
+    "rendement_sur_creux": 0.11,
+    "par_annee_pct": {
+     "2024": 40.4,
+     "2025": -15.1,
+     "2026": -2.8
+    },
+    "transactions_par_actif_par_an": 18.8
+   },
+   "recent_reference": {
+    "valeur_finale": 0.658,
+    "rendement_annualise_pct": -13.2,
+    "pire_creux_pct": 75.3,
+    "rendement_sur_creux": -0.17,
+    "par_annee_pct": {
+     "2024": 87.0,
+     "2025": -29.0,
+     "2026": -50.5
+    },
+    "transactions_par_actif_par_an": 0.3
+   },
+   "btc_eth_long": {
+    "valeur_finale": 13.03,
+    "rendement_annualise_pct": 32.9,
+    "pire_creux_pct": 68.9,
+    "rendement_sur_creux": 0.48,
+    "par_annee_pct": {
+     "2017": 55.1,
+     "2018": -46.8,
+     "2019": 51.1,
+     "2020": 212.3,
+     "2021": 136.1,
+     "2022": -45.6,
+     "2023": 57.7,
+     "2024": 31.1,
+     "2025": 20.4,
+     "2026": 4.7
+    },
+    "transactions_par_actif_par_an": 15.8
+   },
+   "btc_eth_long_reference": {
+    "valeur_finale": 4.114,
+    "rendement_annualise_pct": 17.0,
+    "pire_creux_pct": 88.9,
+    "rendement_sur_creux": 0.19,
+    "par_annee_pct": {
+     "2017": 55.1,
+     "2018": -78.0,
+     "2019": 51.2,
+     "2020": 351.1,
+     "2021": 185.1,
+     "2022": -66.3,
+     "2023": 115.1,
+     "2024": 79.8,
+     "2025": -8.4,
+     "2026": -48.0
+    },
+    "transactions_par_actif_par_an": 0.1
+   }
+  },
+  "0.10": {
+   "principal": {
+    "valeur_finale": 16.87,
+    "rendement_annualise_pct": 57.6,
+    "pire_creux_pct": 78.7,
+    "rendement_sur_creux": 0.73,
+    "par_annee_pct": {
+     "2020": 51.8,
+     "2021": 1043.9,
+     "2022": -44.0,
+     "2023": 66.7,
+     "2024": 27.3,
+     "2025": -16.3,
+     "2026": -2.3
+    },
+    "transactions_par_actif_par_an": 18.2
+   },
+   "principal_reference": {
+    "valeur_finale": 6.516,
+    "rendement_annualise_pct": 35.2,
+    "pire_creux_pct": 85.8,
+    "rendement_sur_creux": 0.41,
+    "par_annee_pct": {
+     "2020": 60.6,
+     "2021": 1076.9,
+     "2022": -74.6,
+     "2023": 112.7,
+     "2024": 129.9,
+     "2025": -41.7,
+     "2026": -52.4
+    },
+    "transactions_par_actif_par_an": 0.2
+   },
+   "recent": {
+    "valeur_finale": 1.256,
+    "rendement_annualise_pct": 8.0,
+    "pire_creux_pct": 43.0,
+    "rendement_sur_creux": 0.19,
+    "par_annee_pct": {
+     "2024": 45.3,
+     "2025": -12.8,
+     "2026": -0.8
+    },
+    "transactions_par_actif_par_an": 18.8
+   },
+   "recent_reference": {
+    "valeur_finale": 0.659,
+    "rendement_annualise_pct": -13.1,
+    "pire_creux_pct": 75.3,
+    "rendement_sur_creux": -0.17,
+    "par_annee_pct": {
+     "2024": 87.2,
+     "2025": -29.0,
+     "2026": -50.5
+    },
+    "transactions_par_actif_par_an": 0.3
+   },
+   "btc_eth_long": {
+    "valeur_finale": 16.155,
+    "rendement_annualise_pct": 36.1,
+    "pire_creux_pct": 68.0,
+    "rendement_sur_creux": 0.53,
+    "par_annee_pct": {
+     "2017": 55.3,
+     "2018": -45.5,
+     "2019": 55.7,
+     "2020": 218.7,
+     "2021": 140.9,
+     "2022": -44.4,
+     "2023": 62.6,
+     "2024": 35.4,
+     "2025": 22.7,
+     "2026": 6.4
+    },
+    "transactions_par_actif_par_an": 15.8
+   },
+   "btc_eth_long_reference": {
+    "valeur_finale": 4.12,
+    "rendement_annualise_pct": 17.0,
+    "pire_creux_pct": 88.9,
+    "rendement_sur_creux": 0.19,
+    "par_annee_pct": {
+     "2017": 55.3,
+     "2018": -78.0,
+     "2019": 51.2,
+     "2020": 351.1,
+     "2021": 185.1,
+     "2022": -66.3,
+     "2023": 115.1,
+     "2024": 79.8,
+     "2025": -8.4,
+     "2026": -48.0
+    },
+    "transactions_par_actif_par_an": 0.1
+   }
+  },
+  "0.50": {
+   "principal": {
+    "valeur_finale": 10.764,
+    "rendement_annualise_pct": 46.6,
+    "pire_creux_pct": 82.7,
+    "rendement_sur_creux": 0.56,
+    "par_annee_pct": {
+     "2020": 50.3,
+     "2021": 983.1,
+     "2022": -47.9,
+     "2023": 53.1,
+     "2024": 14.4,
+     "2025": -21.5,
+     "2026": -7.7
+    },
+    "transactions_par_actif_par_an": 18.2
+   },
+   "principal_reference": {
+    "valeur_finale": 6.49,
+    "rendement_annualise_pct": 35.1,
+    "pire_creux_pct": 85.8,
+    "rendement_sur_creux": 0.41,
+    "par_annee_pct": {
+     "2020": 60.0,
+     "2021": 1076.9,
+     "2022": -74.6,
+     "2023": 112.7,
+     "2024": 129.9,
+     "2025": -41.7,
+     "2026": -52.4
+    },
+    "transactions_par_actif_par_an": 0.2
+   },
+   "recent": {
+    "valeur_finale": 1.014,
+    "rendement_annualise_pct": 0.5,
+    "pire_creux_pct": 48.9,
+    "rendement_sur_creux": 0.01,
+    "par_annee_pct": {
+     "2024": 32.5,
+     "2025": -18.7,
+     "2026": -5.9
+    },
+    "transactions_par_actif_par_an": 18.8
+   },
+   "recent_reference": {
+    "valeur_finale": 0.656,
+    "rendement_annualise_pct": -13.3,
+    "pire_creux_pct": 75.3,
+    "rendement_sur_creux": -0.18,
+    "par_annee_pct": {
+     "2024": 86.5,
+     "2025": -29.0,
+     "2026": -50.5
+    },
+    "transactions_par_actif_par_an": 0.3
+   },
+   "btc_eth_long": {
+    "valeur_finale": 9.101,
+    "rendement_annualise_pct": 27.7,
+    "pire_creux_pct": 70.4,
+    "rendement_sur_creux": 0.39,
+    "par_annee_pct": {
+     "2017": 54.7,
+     "2018": -48.9,
+     "2019": 43.8,
+     "2020": 201.9,
+     "2021": 128.3,
+     "2022": -47.6,
+     "2023": 49.8,
+     "2024": 24.3,
+     "2025": 16.7,
+     "2026": 2.0
+    },
+    "transactions_par_actif_par_an": 15.8
+   },
+   "btc_eth_long_reference": {
+    "valeur_finale": 4.104,
+    "rendement_annualise_pct": 16.9,
+    "pire_creux_pct": 88.9,
+    "rendement_sur_creux": 0.19,
+    "par_annee_pct": {
+     "2017": 54.7,
+     "2018": -78.0,
+     "2019": 51.2,
+     "2020": 351.1,
+     "2021": 185.1,
+     "2022": -66.3,
+     "2023": 115.1,
+     "2024": 79.8,
+     "2025": -8.4,
+     "2026": -48.0
+    },
+    "transactions_par_actif_par_an": 0.1
+   }
+  }
+ },
+ "moyenne_100": {
+  "base_0.25": {
+   "principal": {
+    "valeur_finale": 10.016,
+    "rendement_annualise_pct": 44.9,
+    "pire_creux_pct": 85.6,
+    "rendement_sur_creux": 0.52,
+    "par_annee_pct": {
+     "2020": 52.3,
+     "2021": 707.7,
+     "2022": -50.0,
+     "2023": 55.7,
+     "2024": 43.8,
+     "2025": -22.0,
+     "2026": -6.7
+    },
+    "transactions_par_actif_par_an": 15.4
+   },
+   "principal_reference": {
+    "valeur_finale": 6.506,
+    "rendement_annualise_pct": 35.2,
+    "pire_creux_pct": 85.8,
+    "rendement_sur_creux": 0.41,
+    "par_annee_pct": {
+     "2020": 60.4,
+     "2021": 1076.9,
+     "2022": -74.6,
+     "2023": 112.7,
+     "2024": 129.9,
+     "2025": -41.7,
+     "2026": -52.4
+    },
+    "transactions_par_actif_par_an": 0.2
+   },
+   "recent": {
+    "valeur_finale": 1.161,
+    "rendement_annualise_pct": 5.2,
+    "pire_creux_pct": 43.6,
+    "rendement_sur_creux": 0.12,
+    "par_annee_pct": {
+     "2024": 51.0,
+     "2025": -17.3,
+     "2026": -7.0
+    },
+    "transactions_par_actif_par_an": 15.4
+   },
+   "recent_reference": {
+    "valeur_finale": 0.658,
+    "rendement_annualise_pct": -13.2,
+    "pire_creux_pct": 75.3,
+    "rendement_sur_creux": -0.17,
+    "par_annee_pct": {
+     "2024": 87.0,
+     "2025": -29.0,
+     "2026": -50.5
+    },
+    "transactions_par_actif_par_an": 0.3
+   },
+   "btc_eth_long": {
+    "valeur_finale": 15.656,
+    "rendement_annualise_pct": 35.6,
+    "pire_creux_pct": 64.3,
+    "rendement_sur_creux": 0.55,
+    "par_annee_pct": {
+     "2017": 55.1,
+     "2018": -26.5,
+     "2019": 81.8,
+     "2020": 126.7,
+     "2021": 119.2,
+     "2022": -37.7,
+     "2023": 61.5,
+     "2024": 38.5,
+     "2025": 15.5,
+     "2026": -5.6
+    },
+    "transactions_par_actif_par_an": 13.4
+   },
+   "btc_eth_long_reference": {
+    "valeur_finale": 4.114,
+    "rendement_annualise_pct": 17.0,
+    "pire_creux_pct": 88.9,
+    "rendement_sur_creux": 0.19,
+    "par_annee_pct": {
+     "2017": 55.1,
+     "2018": -78.0,
+     "2019": 51.2,
+     "2020": 351.1,
+     "2021": 185.1,
+     "2022": -66.3,
+     "2023": 115.1,
+     "2024": 79.8,
+     "2025": -8.4,
+     "2026": -48.0
+    },
+    "transactions_par_actif_par_an": 0.1
+   }
+  },
+  "0.10": {
+   "principal": {
+    "valeur_finale": 11.469,
+    "rendement_annualise_pct": 48.1,
+    "pire_creux_pct": 84.7,
+    "rendement_sur_creux": 0.57,
+    "par_annee_pct": {
+     "2020": 52.9,
+     "2021": 719.6,
+     "2022": -48.6,
+     "2023": 59.1,
+     "2024": 47.7,
+     "2025": -20.0,
+     "2026": -5.2
+    },
+    "transactions_par_actif_par_an": 15.4
+   },
+   "principal_reference": {
+    "valeur_finale": 6.516,
+    "rendement_annualise_pct": 35.2,
+    "pire_creux_pct": 85.8,
+    "rendement_sur_creux": 0.41,
+    "par_annee_pct": {
+     "2020": 60.6,
+     "2021": 1076.9,
+     "2022": -74.6,
+     "2023": 112.7,
+     "2024": 129.9,
+     "2025": -41.7,
+     "2026": -52.4
+    },
+    "transactions_par_actif_par_an": 0.2
+   },
+   "recent": {
+    "valeur_finale": 1.241,
+    "rendement_annualise_pct": 7.6,
+    "pire_creux_pct": 41.7,
+    "rendement_sur_creux": 0.18,
+    "par_annee_pct": {
+     "2024": 55.3,
+     "2025": -15.3,
+     "2026": -5.7
+    },
+    "transactions_par_actif_par_an": 15.4
+   },
+   "recent_reference": {
+    "valeur_finale": 0.659,
+    "rendement_annualise_pct": -13.1,
+    "pire_creux_pct": 75.3,
+    "rendement_sur_creux": -0.17,
+    "par_annee_pct": {
+     "2024": 87.2,
+     "2025": -29.0,
+     "2026": -50.5
+    },
+    "transactions_par_actif_par_an": 0.3
+   },
+   "btc_eth_long": {
+    "valeur_finale": 18.767,
+    "rendement_annualise_pct": 38.4,
+    "pire_creux_pct": 62.5,
+    "rendement_sur_creux": 0.61,
+    "par_annee_pct": {
+     "2017": 55.3,
+     "2018": -25.7,
+     "2019": 84.4,
+     "2020": 131.5,
+     "2021": 124.2,
+     "2022": -36.4,
+     "2023": 65.5,
+     "2024": 42.2,
+     "2025": 18.4,
+     "2026": -4.1
+    },
+    "transactions_par_actif_par_an": 13.4
+   },
+   "btc_eth_long_reference": {
+    "valeur_finale": 4.12,
+    "rendement_annualise_pct": 17.0,
+    "pire_creux_pct": 88.9,
+    "rendement_sur_creux": 0.19,
+    "par_annee_pct": {
+     "2017": 55.3,
+     "2018": -78.0,
+     "2019": 51.2,
+     "2020": 351.1,
+     "2021": 185.1,
+     "2022": -66.3,
+     "2023": 115.1,
+     "2024": 79.8,
+     "2025": -8.4,
+     "2026": -48.0
+    },
+    "transactions_par_actif_par_an": 0.1
+   }
+  },
+  "0.50": {
+   "principal": {
+    "valeur_finale": 7.997,
+    "rendement_annualise_pct": 39.7,
+    "pire_creux_pct": 87.1,
+    "rendement_sur_creux": 0.46,
+    "par_annee_pct": {
+     "2020": 51.3,
+     "2021": 688.3,
+     "2022": -52.2,
+     "2023": 50.1,
+     "2024": 37.5,
+     "2025": -25.2,
+     "2026": -9.2
+    },
+    "transactions_par_actif_par_an": 15.4
+   },
+   "principal_reference": {
+    "valeur_finale": 6.49,
+    "rendement_annualise_pct": 35.1,
+    "pire_creux_pct": 85.8,
+    "rendement_sur_creux": 0.41,
+    "par_annee_pct": {
+     "2020": 60.0,
+     "2021": 1076.9,
+     "2022": -74.6,
+     "2023": 112.7,
+     "2024": 129.9,
+     "2025": -41.7,
+     "2026": -52.4
+    },
+    "transactions_par_actif_par_an": 0.2
+   },
+   "recent": {
+    "valeur_finale": 1.04,
+    "rendement_annualise_pct": 1.3,
+    "pire_creux_pct": 46.7,
+    "rendement_sur_creux": 0.03,
+    "par_annee_pct": {
+     "2024": 44.2,
+     "2025": -20.6,
+     "2026": -9.2
+    },
+    "transactions_par_actif_par_an": 15.4
+   },
+   "recent_reference": {
+    "valeur_finale": 0.656,
+    "rendement_annualise_pct": -13.3,
+    "pire_creux_pct": 75.3,
+    "rendement_sur_creux": -0.18,
+    "par_annee_pct": {
+     "2024": 86.5,
+     "2025": -29.0,
+     "2026": -50.5
+    },
+    "transactions_par_actif_par_an": 0.3
+   },
+   "btc_eth_long": {
+    "valeur_finale": 11.568,
+    "rendement_annualise_pct": 31.1,
+    "pire_creux_pct": 67.1,
+    "rendement_sur_creux": 0.46,
+    "par_annee_pct": {
+     "2017": 54.7,
+     "2018": -27.9,
+     "2019": 77.7,
+     "2020": 119.1,
+     "2021": 111.1,
+     "2022": -39.7,
+     "2023": 55.2,
+     "2024": 32.4,
+     "2025": 10.9,
+     "2026": -8.0
+    },
+    "transactions_par_actif_par_an": 13.4
+   },
+   "btc_eth_long_reference": {
+    "valeur_finale": 4.104,
+    "rendement_annualise_pct": 16.9,
+    "pire_creux_pct": 88.9,
+    "rendement_sur_creux": 0.19,
+    "par_annee_pct": {
+     "2017": 54.7,
+     "2018": -78.0,
+     "2019": 51.2,
+     "2020": 351.1,
+     "2021": 185.1,
+     "2022": -66.3,
+     "2023": 115.1,
+     "2024": 79.8,
+     "2025": -8.4,
+     "2026": -48.0
+    },
+    "transactions_par_actif_par_an": 0.1
+   }
+  }
+ },
+ "moyenne_150": {
+  "base_0.25": {
+   "principal": {
+    "valeur_finale": 11.417,
+    "rendement_annualise_pct": 48.0,
+    "pire_creux_pct": 81.8,
+    "rendement_sur_creux": 0.59,
+    "par_annee_pct": {
+     "2020": 46.5,
+     "2021": 580.0,
+     "2022": -22.0,
+     "2023": 63.4,
+     "2024": 51.9,
+     "2025": -31.9,
+     "2026": -13.1
+    },
+    "transactions_par_actif_par_an": 11.2
+   },
+   "principal_reference": {
+    "valeur_finale": 6.506,
+    "rendement_annualise_pct": 35.2,
+    "pire_creux_pct": 85.8,
+    "rendement_sur_creux": 0.41,
+    "par_annee_pct": {
+     "2020": 60.4,
+     "2021": 1076.9,
+     "2022": -74.6,
+     "2023": 112.7,
+     "2024": 129.9,
+     "2025": -41.7,
+     "2026": -52.4
+    },
+    "transactions_par_actif_par_an": 0.2
+   },
+   "recent": {
+    "valeur_finale": 1.073,
+    "rendement_annualise_pct": 2.4,
+    "pire_creux_pct": 48.6,
+    "rendement_sur_creux": 0.05,
+    "par_annee_pct": {
+     "2024": 59.3,
+     "2025": -22.7,
+     "2026": -13.0
+    },
+    "transactions_par_actif_par_an": 10.9
+   },
+   "recent_reference": {
+    "valeur_finale": 0.658,
+    "rendement_annualise_pct": -13.2,
+    "pire_creux_pct": 75.3,
+    "rendement_sur_creux": -0.17,
+    "par_annee_pct": {
+     "2024": 87.0,
+     "2025": -29.0,
+     "2026": -50.5
+    },
+    "transactions_par_actif_par_an": 0.3
+   },
+   "btc_eth_long": {
+    "valeur_finale": 8.144,
+    "rendement_annualise_pct": 26.1,
+    "pire_creux_pct": 58.8,
+    "rendement_sur_creux": 0.44,
+    "par_annee_pct": {
+     "2017": 0.0,
+     "2018": -53.7,
+     "2019": 59.1,
+     "2020": 172.0,
+     "2021": 67.3,
+     "2022": -12.2,
+     "2023": 79.5,
+     "2024": 76.8,
+     "2025": -7.9,
+     "2026": -5.4
+    },
+    "transactions_par_actif_par_an": 8.2
+   },
+   "btc_eth_long_reference": {
+    "valeur_finale": 4.114,
+    "rendement_annualise_pct": 17.0,
+    "pire_creux_pct": 88.9,
+    "rendement_sur_creux": 0.19,
+    "par_annee_pct": {
+     "2017": 55.1,
+     "2018": -78.0,
+     "2019": 51.2,
+     "2020": 351.1,
+     "2021": 185.1,
+     "2022": -66.3,
+     "2023": 115.1,
+     "2024": 79.8,
+     "2025": -8.4,
+     "2026": -48.0
+    },
+    "transactions_par_actif_par_an": 0.1
+   }
+  },
+  "0.10": {
+   "principal": {
+    "valeur_finale": 12.706,
+    "rendement_annualise_pct": 50.5,
+    "pire_creux_pct": 81.0,
+    "rendement_sur_creux": 0.62,
+    "par_annee_pct": {
+     "2020": 47.1,
+     "2021": 588.1,
+     "2022": -21.4,
+     "2023": 67.5,
+     "2024": 54.8,
+     "2025": -30.1,
+     "2026": -11.9
+    },
+    "transactions_par_actif_par_an": 11.2
+   },
+   "principal_reference": {
+    "valeur_finale": 6.516,
+    "rendement_annualise_pct": 35.2,
+    "pire_creux_pct": 85.8,
+    "rendement_sur_creux": 0.41,
+    "par_annee_pct": {
+     "2020": 60.6,
+     "2021": 1076.9,
+     "2022": -74.6,
+     "2023": 112.7,
+     "2024": 129.9,
+     "2025": -41.7,
+     "2026": -52.4
+    },
+    "transactions_par_actif_par_an": 0.2
+   },
+   "recent": {
+    "valeur_finale": 1.125,
+    "rendement_annualise_pct": 4.1,
+    "pire_creux_pct": 47.0,
+    "rendement_sur_creux": 0.09,
+    "par_annee_pct": {
+     "2024": 62.2,
+     "2025": -21.3,
+     "2026": -11.8
+    },
+    "transactions_par_actif_par_an": 10.9
+   },
+   "recent_reference": {
+    "valeur_finale": 0.659,
+    "rendement_annualise_pct": -13.1,
+    "pire_creux_pct": 75.3,
+    "rendement_sur_creux": -0.17,
+    "par_annee_pct": {
+     "2024": 87.2,
+     "2025": -29.0,
+     "2026": -50.5
+    },
+    "transactions_par_actif_par_an": 0.3
+   },
+   "btc_eth_long": {
+    "valeur_finale": 9.102,
+    "rendement_annualise_pct": 27.7,
+    "pire_creux_pct": 58.1,
+    "rendement_sur_creux": 0.48,
+    "par_annee_pct": {
+     "2017": 0.0,
+     "2018": -53.2,
+     "2019": 60.8,
+     "2020": 175.0,
+     "2021": 70.7,
+     "2022": -11.4,
+     "2023": 81.7,
+     "2024": 78.8,
+     "2025": -6.2,
+     "2026": -4.5
+    },
+    "transactions_par_actif_par_an": 8.2
+   },
+   "btc_eth_long_reference": {
+    "valeur_finale": 4.12,
+    "rendement_annualise_pct": 17.0,
+    "pire_creux_pct": 88.9,
+    "rendement_sur_creux": 0.19,
+    "par_annee_pct": {
+     "2017": 55.3,
+     "2018": -78.0,
+     "2019": 51.2,
+     "2020": 351.1,
+     "2021": 185.1,
+     "2022": -66.3,
+     "2023": 115.1,
+     "2024": 79.8,
+     "2025": -8.4,
+     "2026": -48.0
+    },
+    "transactions_par_actif_par_an": 0.1
+   }
+  },
+  "0.50": {
+   "principal": {
+    "valeur_finale": 9.555,
+    "rendement_annualise_pct": 43.8,
+    "pire_creux_pct": 83.1,
+    "rendement_sur_creux": 0.53,
+    "par_annee_pct": {
+     "2020": 45.5,
+     "2021": 566.8,
+     "2022": -23.0,
+     "2023": 56.7,
+     "2024": 47.0,
+     "2025": -34.6,
+     "2026": -15.2
+    },
+    "transactions_par_actif_par_an": 11.2
+   },
+   "principal_reference": {
+    "valeur_finale": 6.49,
+    "rendement_annualise_pct": 35.1,
+    "pire_creux_pct": 85.8,
+    "rendement_sur_creux": 0.41,
+    "par_annee_pct": {
+     "2020": 60.0,
+     "2021": 1076.9,
+     "2022": -74.6,
+     "2023": 112.7,
+     "2024": 129.9,
+     "2025": -41.7,
+     "2026": -52.4
+    },
+    "transactions_par_actif_par_an": 0.2
+   },
+   "recent": {
+    "valeur_finale": 0.99,
+    "rendement_annualise_pct": -0.3,
+    "pire_creux_pct": 51.1,
+    "rendement_sur_creux": -0.01,
+    "par_annee_pct": {
+     "2024": 54.7,
+     "2025": -24.8,
+     "2026": -14.9
+    },
+    "transactions_par_actif_par_an": 10.9
+   },
+   "recent_reference": {
+    "valeur_finale": 0.656,
+    "rendement_annualise_pct": -13.3,
+    "pire_creux_pct": 75.3,
+    "rendement_sur_creux": -0.18,
+    "par_annee_pct": {
+     "2024": 86.5,
+     "2025": -29.0,
+     "2026": -50.5
+    },
+    "transactions_par_actif_par_an": 0.3
+   },
+   "btc_eth_long": {
+    "valeur_finale": 6.764,
+    "rendement_annualise_pct": 23.6,
+    "pire_creux_pct": 59.9,
+    "rendement_sur_creux": 0.39,
+    "par_annee_pct": {
+     "2017": 0.0,
+     "2018": -54.5,
+     "2019": 56.3,
+     "2020": 167.1,
+     "2021": 61.9,
+     "2022": -13.4,
+     "2023": 76.0,
+     "2024": 73.5,
+     "2025": -10.6,
+     "2026": -6.9
+    },
+    "transactions_par_actif_par_an": 8.2
+   },
+   "btc_eth_long_reference": {
+    "valeur_finale": 4.104,
+    "rendement_annualise_pct": 16.9,
+    "pire_creux_pct": 88.9,
+    "rendement_sur_creux": 0.19,
+    "par_annee_pct": {
+     "2017": 54.7,
+     "2018": -78.0,
+     "2019": 51.2,
+     "2020": 351.1,
+     "2021": 185.1,
+     "2022": -66.3,
+     "2023": 115.1,
+     "2024": 79.8,
+     "2025": -8.4,
+     "2026": -48.0
+    },
+    "transactions_par_actif_par_an": 0.1
+   }
+  }
+ },
+ "moyenne_200": {
+  "base_0.25": {
+   "principal": {
+    "valeur_finale": 8.111,
+    "rendement_annualise_pct": 40.0,
+    "pire_creux_pct": 80.8,
+    "rendement_sur_creux": 0.5,
+    "par_annee_pct": {
+     "2020": 49.9,
+     "2021": 566.7,
+     "2022": -26.8,
+     "2023": 23.9,
+     "2024": 77.3,
+     "2025": -41.7,
+     "2026": -13.5
+    },
+    "transactions_par_actif_par_an": 10.6
+   },
+   "principal_reference": {
+    "valeur_finale": 6.506,
+    "rendement_annualise_pct": 35.2,
+    "pire_creux_pct": 85.8,
+    "rendement_sur_creux": 0.41,
+    "par_annee_pct": {
+     "2020": 60.4,
+     "2021": 1076.9,
+     "2022": -74.6,
+     "2023": 112.7,
+     "2024": 129.9,
+     "2025": -41.7,
+     "2026": -52.4
+    },
+    "transactions_par_actif_par_an": 0.2
+   },
+   "recent": {
+    "valeur_finale": 0.879,
+    "rendement_annualise_pct": -4.3,
+    "pire_creux_pct": 55.0,
+    "rendement_sur_creux": -0.08,
+    "par_annee_pct": {
+     "2024": 50.4,
+     "2025": -34.9,
+     "2026": -10.3
+    },
+    "transactions_par_actif_par_an": 10.2
+   },
+   "recent_reference": {
+    "valeur_finale": 0.658,
+    "rendement_annualise_pct": -13.2,
+    "pire_creux_pct": 75.3,
+    "rendement_sur_creux": -0.17,
+    "par_annee_pct": {
+     "2024": 87.0,
+     "2025": -29.0,
+     "2026": -50.5
+    },
+    "transactions_par_actif_par_an": 0.3
+   },
+   "btc_eth_long": {
+    "valeur_finale": 7.061,
+    "rendement_annualise_pct": 24.2,
+    "pire_creux_pct": 61.4,
+    "rendement_sur_creux": 0.39,
+    "par_annee_pct": {
+     "2017": 0.0,
+     "2018": -39.9,
+     "2019": 33.2,
+     "2020": 146.3,
+     "2021": 78.1,
+     "2022": -11.5,
+     "2023": 63.6,
+     "2024": 60.2,
+     "2025": -11.0,
+     "2026": -2.5
+    },
+    "transactions_par_actif_par_an": 6.8
+   },
+   "btc_eth_long_reference": {
+    "valeur_finale": 4.114,
+    "rendement_annualise_pct": 17.0,
+    "pire_creux_pct": 88.9,
+    "rendement_sur_creux": 0.19,
+    "par_annee_pct": {
+     "2017": 55.1,
+     "2018": -78.0,
+     "2019": 51.2,
+     "2020": 351.1,
+     "2021": 185.1,
+     "2022": -66.3,
+     "2023": 115.1,
+     "2024": 79.8,
+     "2025": -8.4,
+     "2026": -48.0
+    },
+    "transactions_par_actif_par_an": 0.1
+   }
+  },
+  "0.10": {
+   "principal": {
+    "valeur_finale": 8.781,
+    "rendement_annualise_pct": 41.8,
+    "pire_creux_pct": 80.1,
+    "rendement_sur_creux": 0.52,
+    "par_annee_pct": {
+     "2020": 50.4,
+     "2021": 574.8,
+     "2022": -26.4,
+     "2023": 26.1,
+     "2024": 80.4,
+     "2025": -40.7,
+     "2026": -12.9
+    },
+    "transactions_par_actif_par_an": 10.6
+   },
+   "principal_reference": {
+    "valeur_finale": 6.516,
+    "rendement_annualise_pct": 35.2,
+    "pire_creux_pct": 85.8,
+    "rendement_sur_creux": 0.41,
+    "par_annee_pct": {
+     "2020": 60.6,
+     "2021": 1076.9,
+     "2022": -74.6,
+     "2023": 112.7,
+     "2024": 129.9,
+     "2025": -41.7,
+     "2026": -52.4
+    },
+    "transactions_par_actif_par_an": 0.2
+   },
+   "recent": {
+    "valeur_finale": 0.92,
+    "rendement_annualise_pct": -2.8,
+    "pire_creux_pct": 53.6,
+    "rendement_sur_creux": -0.05,
+    "par_annee_pct": {
+     "2024": 53.0,
+     "2025": -33.5,
+     "2026": -9.6
+    },
+    "transactions_par_actif_par_an": 10.2
+   },
+   "recent_reference": {
+    "valeur_finale": 0.659,
+    "rendement_annualise_pct": -13.1,
+    "pire_creux_pct": 75.3,
+    "rendement_sur_creux": -0.17,
+    "par_annee_pct": {
+     "2024": 87.2,
+     "2025": -29.0,
+     "2026": -50.5
+    },
+    "transactions_par_actif_par_an": 0.3
+   },
+   "btc_eth_long": {
+    "valeur_finale": 7.731,
+    "rendement_annualise_pct": 25.4,
+    "pire_creux_pct": 60.9,
+    "rendement_sur_creux": 0.42,
+    "par_annee_pct": {
+     "2017": 0.0,
+     "2018": -39.4,
+     "2019": 34.0,
+     "2020": 148.5,
+     "2021": 81.5,
+     "2022": -11.2,
+     "2023": 64.9,
+     "2024": 62.1,
+     "2025": -9.0,
+     "2026": -2.2
+    },
+    "transactions_par_actif_par_an": 6.8
+   },
+   "btc_eth_long_reference": {
+    "valeur_finale": 4.12,
+    "rendement_annualise_pct": 17.0,
+    "pire_creux_pct": 88.9,
+    "rendement_sur_creux": 0.19,
+    "par_annee_pct": {
+     "2017": 55.3,
+     "2018": -78.0,
+     "2019": 51.2,
+     "2020": 351.1,
+     "2021": 185.1,
+     "2022": -66.3,
+     "2023": 115.1,
+     "2024": 79.8,
+     "2025": -8.4,
+     "2026": -48.0
+    },
+    "transactions_par_actif_par_an": 0.1
+   }
+  },
+  "0.50": {
+   "principal": {
+    "valeur_finale": 7.11,
+    "rendement_annualise_pct": 37.1,
+    "pire_creux_pct": 81.8,
+    "rendement_sur_creux": 0.45,
+    "par_annee_pct": {
+     "2020": 49.2,
+     "2021": 553.3,
+     "2022": -27.6,
+     "2023": 20.4,
+     "2024": 72.1,
+     "2025": -43.2,
+     "2026": -14.4
+    },
+    "transactions_par_actif_par_an": 10.6
+   },
+   "principal_reference": {
+    "valeur_finale": 6.49,
+    "rendement_annualise_pct": 35.1,
+    "pire_creux_pct": 85.8,
+    "rendement_sur_creux": 0.41,
+    "par_annee_pct": {
+     "2020": 60.0,
+     "2021": 1076.9,
+     "2022": -74.6,
+     "2023": 112.7,
+     "2024": 129.9,
+     "2025": -41.7,
+     "2026": -52.4
+    },
+    "transactions_par_actif_par_an": 0.2
+   },
+   "recent": {
+    "valeur_finale": 0.813,
+    "rendement_annualise_pct": -6.7,
+    "pire_creux_pct": 57.1,
+    "rendement_sur_creux": -0.12,
+    "par_annee_pct": {
+     "2024": 46.2,
+     "2025": -37.3,
+     "2026": -11.3
+    },
+    "transactions_par_actif_par_an": 10.2
+   },
+   "recent_reference": {
+    "valeur_finale": 0.656,
+    "rendement_annualise_pct": -13.3,
+    "pire_creux_pct": 75.3,
+    "rendement_sur_creux": -0.18,
+    "par_annee_pct": {
+     "2024": 86.5,
+     "2025": -29.0,
+     "2026": -50.5
+    },
+    "transactions_par_actif_par_an": 0.3
+   },
+   "btc_eth_long": {
+    "valeur_finale": 6.07,
+    "rendement_annualise_pct": 22.1,
+    "pire_creux_pct": 62.3,
+    "rendement_sur_creux": 0.35,
+    "par_annee_pct": {
+     "2017": 0.0,
+     "2018": -40.8,
+     "2019": 31.7,
+     "2020": 142.8,
+     "2021": 72.6,
+     "2022": -12.0,
+     "2023": 61.5,
+     "2024": 57.0,
+     "2025": -14.1,
+     "2026": -3.1
+    },
+    "transactions_par_actif_par_an": 6.8
+   },
+   "btc_eth_long_reference": {
+    "valeur_finale": 4.104,
+    "rendement_annualise_pct": 16.9,
+    "pire_creux_pct": 88.9,
+    "rendement_sur_creux": 0.19,
+    "par_annee_pct": {
+     "2017": 54.7,
+     "2018": -78.0,
+     "2019": 51.2,
+     "2020": 351.1,
+     "2021": 185.1,
+     "2022": -66.3,
+     "2023": 115.1,
+     "2024": 79.8,
+     "2025": -8.4,
+     "2026": -48.0
+    },
+    "transactions_par_actif_par_an": 0.1
+   }
+  }
+ },
+ "conditions": {
+  "50": {
+   "creux": false,
+   "rendement_sur_creux": true,
+   "recent_positif": true,
+   "tout": false
+  },
+  "75": {
+   "creux": false,
+   "rendement_sur_creux": true,
+   "recent_positif": true,
+   "tout": false
+  },
+  "100": {
+   "creux": false,
+   "rendement_sur_creux": true,
+   "recent_positif": true,
+   "tout": false
+  },
+  "150": {
+   "creux": false,
+   "rendement_sur_creux": true,
+   "recent_positif": true,
+   "tout": false
+  },
+  "200": {
+   "creux": false,
+   "rendement_sur_creux": true,
+   "recent_positif": false,
+   "tout": false
+  }
+ },
+ "verdict": "rejetee"
+}

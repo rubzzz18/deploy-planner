@@ -232,3 +232,25 @@ Verdict selon le critère fixé d'avance (0,10 % : creux < 20 % et rendement
 - Les deux dernières années sont nulles ou négatives à tous les niveaux de
   risque. Avec des frais de 0,50 %, 2025 et 2026 perdent 17 % et 21 % à 0,10 %.
 - Le creux est mesuré sur le capital réalisé ; le creux réel est plus profond.
+
+## Version 10 — filtre de tendance lent, achat simple (26 décembre 2026)
+
+Détenir chaque crypto seulement au-dessus de sa moyenne de 100 jours, sans
+levier ni vente à découvert, frais de 0,25 % par transaction. Détail :
+`results/trend_filter.json`.
+
+| Portefeuille | Règle 100 jours | Acheter et garder |
+|---|---|---|
+| Onze cryptos, oct. 2020 → déc. 2026 | +44,9 %/an, pire creux 85,6 % | +35,2 %/an, pire creux 85,8 % |
+| Onze cryptos, janv. 2024 → déc. 2026 | +16 % au total, pire creux 43,6 % | −34 % au total, pire creux 75,3 % |
+| BTC et ETH, déc. 2017 → déc. 2026 | +35,6 %/an, pire creux 64,3 % | +17,0 %/an, pire creux 88,9 % |
+
+Verdict selon le critère fixé d'avance : **rejetée**. La règle fait mieux que
+« acheter et garder » en rendement et sur la période récente, mais elle ne
+réduit pas assez les creux (condition 1 manquée pour les cinq longueurs de
+moyenne, 0 sur 5). Un creux de 44 à 86 % n'est pas une protection.
+
+Le creux du portefeuille principal vient en grande partie de sa
+concentration : sans rééquilibrage, les parts qui ont le plus monté en 2021
+pèsent presque tout le portefeuille quand elles rechutent. La construction
+était fixée d'avance ; elle n'est pas modifiée après coup.
