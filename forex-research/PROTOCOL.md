@@ -446,3 +446,62 @@ capital), et le même calcul en R sans intérêts composés.
 - Les tailles minimales des courtiers sont ignorées : avec un petit capital,
   un risque de 0,10 % par unité peut être impossible à exécuter.
 - Biais du survivant, prix Binance spot, comme en version 8.
+
+# Version 10 — 26 décembre 2026 : filtre de tendance lent, achat simple (cryptos)
+
+Écrite et enregistrée avant tout calcul de cette règle.
+
+## Idée et raison du choix
+
+Les versions 7 à 9 montrent un effet de tendance réel sur les cryptos, mais
+mangé par les frais (plus de 500 positions par actif) et par les ventes à
+découvert. Cette version teste la forme la plus simple et la moins coûteuse du
+même effet : détenir l'actif quand il est en tendance haussière, rester en
+liquidités sinon. Pas de vente à découvert, pas de levier, pas de CFD.
+
+## Règle
+
+- Bougies journalières (00:00 UTC) construites à partir du M1 Binance spot.
+- À la clôture du jour J : si clôture > moyenne simple des 100 dernières
+  clôtures, la position cible est « investi », sinon « liquidités ».
+- Tout changement est exécuté à l'ouverture du jour J+1.
+- Frais : 0,25 % du montant à chaque achat et à chaque vente (commission et
+  écart d'une plateforme au comptant). Rapporté aussi : 0,10 % et 0,50 %.
+- Liquidités rémunérées à 0 %.
+
+## Portefeuilles
+
+- Principal : les onze actifs des versions 7 à 9, du 2020-10-01 à la fin des
+  données. Le capital est partagé en onze parts égales au départ, chaque part
+  suit sa règle, sans rééquilibrage.
+- Période récente : même construction, repartant à parts égales le 2024-01-01.
+  C'est la période où Turtle a cessé de gagner.
+- Historique long (information) : BTC et ETH seuls depuis le 2017-12-01.
+- Référence : acheter et garder les mêmes parts, mêmes frais d'entrée.
+
+Les valeurs sont suivies chaque jour à la clôture ; le pire creux est mesuré
+sur ces valeurs journalières (positions ouvertes comprises).
+
+## Verdict
+
+La règle est « validée » si les quatre conditions sont réunies :
+
+1. Portefeuille principal : pire creux inférieur à 60 % de celui de la
+   référence « acheter et garder ».
+2. Portefeuille principal : rendement annualisé divisé par le pire creux
+   supérieur à celui de la référence.
+3. Période récente (2024-01-01 → fin) : résultat net positif.
+4. Solidité : les conditions 1 à 3 tiennent aussi pour au moins quatre des cinq
+   longueurs de moyenne 50, 75, 100, 150 et 200 jours.
+
+Sinon « rejetée ». Aucune longueur n'est retenue après coup : la règle testée
+est 100 jours, les autres ne servent qu'à la condition 4.
+
+## Limites connues d'avance
+
+- Ces données ont déjà servi aux versions 7 à 9 : je sais que ces actifs ont
+  connu de grandes tendances. Ce test reste moins neutre qu'un test sur des
+  données jamais vues.
+- Biais du survivant (actifs encore cotés et devenus grands).
+- Le gain d'une règle en achat simple dépend d'abord de la hausse des cryptos
+  elles-mêmes ; le test mesure surtout si le filtre protège des grandes baisses.
