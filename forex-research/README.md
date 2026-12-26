@@ -291,3 +291,29 @@ fait moins bien que le simple panier, elle n'est pas distinguable d'un tirage
 au sort, et aucune des 12 variantes ne bat le panier. Sur la période récente,
 elle perd 80 % : choisir les cryptos les plus fortes revient à acheter au plus
 haut juste avant les rechutes.
+
+## Version 13 — filtre de tendance mensuel sur les actions américaines (26 décembre 2026)
+
+S&P 500 mensuel de Shiller avec dividendes, 1872–2026. Investi quand le prix
+dépasse sa moyenne de 10 mois, sinon liquidités à 0 % ; frais de 0,20 % par
+changement ; exécution décalée d'un mois. Détail : `results/faber.json`.
+
+| Période | Acheter et garder | Règle 10 mois |
+|---|---|---|
+| 1872–2026 | +9,4 %/an, pire creux 81,8 % | +7,4 %/an, pire creux 51,7 % |
+| 1872–1925 | +7,3 %/an, creux 33,9 % | +5,4 %/an, creux 18,9 % |
+| 1926–1969 | +9,7 %/an, creux 81,8 % | +8,1 %/an, creux 51,7 % |
+| 1970–2006 | +11,2 %/an, creux 41,6 % | +8,6 %/an, creux 26,6 % |
+| 2007–2026 (après publication) | +11,0 %/an, creux 49,0 % | +9,4 %/an, creux 18,9 % |
+
+Verdict selon le critère fixé d'avance : **rejetée**. La condition 1 est
+manquée de peu sur la période complète (creux de 51,7 % pour un seuil de
+49,1 %, à cause de 1929–1932), et seules deux durées sur cinq (12 et 14 mois)
+remplissent toutes les conditions. Le critère n'est pas assoupli après coup.
+
+À noter quand même : c'est la seule règle du projet qui tient sur la période
+postérieure à sa publication (creux divisé par 2,6 pour 1,6 point de rendement
+en moins par an), et le rapport rendement sur creux est meilleur que la
+référence dans chacune des quatre tranches. La règle est investie 64 % du
+temps et change de position 1,3 fois par an. Les creux sont mesurés sur des
+moyennes mensuelles et sont donc sous-estimés des deux côtés.

@@ -1,0 +1,595 @@
+{
+ "moyenne_6_mois": {
+  "complete_1872_2026": {
+   "reference": {
+    "valeur_finale": 1060925.67,
+    "rendement_annualise_pct": 9.37,
+    "pire_creux_pct": 81.8,
+    "rendement_sur_creux": 0.115
+   },
+   "regle": {
+    "valeur_finale": 17150.61,
+    "rendement_annualise_pct": 6.5,
+    "pire_creux_pct": 60.4,
+    "rendement_sur_creux": 0.108
+   },
+   "regle_taux_long": {
+    "valeur_finale": 244818.0,
+    "rendement_annualise_pct": 8.34,
+    "pire_creux_pct": 55.1,
+    "rendement_sur_creux": 0.151
+   },
+   "part_du_temps_investi": 0.624,
+   "changements_par_an": 2.06
+  },
+  "apres_publication_2007_2026": {
+   "reference": {
+    "valeur_finale": 7.87,
+    "rendement_annualise_pct": 10.96,
+    "pire_creux_pct": 49.0,
+    "rendement_sur_creux": 0.224
+   },
+   "regle": {
+    "valeur_finale": 4.84,
+    "rendement_annualise_pct": 8.27,
+    "pire_creux_pct": 18.9,
+    "rendement_sur_creux": 0.437
+   },
+   "regle_taux_long": {
+    "valeur_finale": 5.58,
+    "rendement_annualise_pct": 9.05,
+    "pire_creux_pct": 18.9,
+    "rendement_sur_creux": 0.479
+   },
+   "part_du_temps_investi": 0.761,
+   "changements_par_an": 2.02
+  },
+  "1872_1925": {
+   "reference": {
+    "valeur_finale": 45.18,
+    "rendement_annualise_pct": 7.31,
+    "pire_creux_pct": 33.9,
+    "rendement_sur_creux": 0.216
+   },
+   "regle": {
+    "valeur_finale": 9.97,
+    "rendement_annualise_pct": 4.35,
+    "pire_creux_pct": 26.4,
+    "rendement_sur_creux": 0.165
+   },
+   "regle_taux_long": {
+    "valeur_finale": 26.95,
+    "rendement_annualise_pct": 6.29,
+    "pire_creux_pct": 15.3,
+    "rendement_sur_creux": 0.411
+   },
+   "part_du_temps_investi": 0.537,
+   "changements_par_an": 2.17
+  },
+  "1926_1969": {
+   "reference": {
+    "valeur_finale": 59.4,
+    "rendement_annualise_pct": 9.73,
+    "pire_creux_pct": 81.8,
+    "rendement_sur_creux": 0.119
+   },
+   "regle": {
+    "valeur_finale": 25.49,
+    "rendement_annualise_pct": 7.64,
+    "pire_creux_pct": 60.4,
+    "rendement_sur_creux": 0.127
+   },
+   "regle_taux_long": {
+    "valeur_finale": 42.68,
+    "rendement_annualise_pct": 8.91,
+    "pire_creux_pct": 55.1,
+    "rendement_sur_creux": 0.162
+   },
+   "part_du_temps_investi": 0.644,
+   "changements_par_an": 1.75
+  },
+  "1970_2006": {
+   "reference": {
+    "valeur_finale": 50.23,
+    "rendement_annualise_pct": 11.17,
+    "pire_creux_pct": 41.6,
+    "rendement_sur_creux": 0.269
+   },
+   "regle": {
+    "valeur_finale": 13.94,
+    "rendement_annualise_pct": 7.38,
+    "pire_creux_pct": 27.0,
+    "rendement_sur_creux": 0.274
+   },
+   "regle_taux_long": {
+    "valeur_finale": 38.17,
+    "rendement_annualise_pct": 10.34,
+    "pire_creux_pct": 25.0,
+    "rendement_sur_creux": 0.413
+   },
+   "part_du_temps_investi": 0.655,
+   "changements_par_an": 2.3
+  }
+ },
+ "moyenne_8_mois": {
+  "complete_1872_2026": {
+   "reference": {
+    "valeur_finale": 1060925.67,
+    "rendement_annualise_pct": 9.37,
+    "pire_creux_pct": 81.8,
+    "rendement_sur_creux": 0.115
+   },
+   "regle": {
+    "valeur_finale": 37644.04,
+    "rendement_annualise_pct": 7.04,
+    "pire_creux_pct": 59.1,
+    "rendement_sur_creux": 0.119
+   },
+   "regle_taux_long": {
+    "valeur_finale": 528022.58,
+    "rendement_annualise_pct": 8.88,
+    "pire_creux_pct": 53.8,
+    "rendement_sur_creux": 0.165
+   },
+   "part_du_temps_investi": 0.627,
+   "changements_par_an": 1.63
+  },
+  "apres_publication_2007_2026": {
+   "reference": {
+    "valeur_finale": 7.87,
+    "rendement_annualise_pct": 10.96,
+    "pire_creux_pct": 49.0,
+    "rendement_sur_creux": 0.224
+   },
+   "regle": {
+    "valeur_finale": 5.33,
+    "rendement_annualise_pct": 8.8,
+    "pire_creux_pct": 18.9,
+    "rendement_sur_creux": 0.465
+   },
+   "regle_taux_long": {
+    "valeur_finale": 6.13,
+    "rendement_annualise_pct": 9.57,
+    "pire_creux_pct": 18.9,
+    "rendement_sur_creux": 0.506
+   },
+   "part_du_temps_investi": 0.765,
+   "changements_par_an": 1.31
+  },
+  "1872_1925": {
+   "reference": {
+    "valeur_finale": 45.18,
+    "rendement_annualise_pct": 7.31,
+    "pire_creux_pct": 33.9,
+    "rendement_sur_creux": 0.216
+   },
+   "regle": {
+    "valeur_finale": 14.34,
+    "rendement_annualise_pct": 5.05,
+    "pire_creux_pct": 21.5,
+    "rendement_sur_creux": 0.235
+   },
+   "regle_taux_long": {
+    "valeur_finale": 38.67,
+    "rendement_annualise_pct": 7.0,
+    "pire_creux_pct": 10.9,
+    "rendement_sur_creux": 0.644
+   },
+   "part_du_temps_investi": 0.542,
+   "changements_par_an": 1.76
+  },
+  "1926_1969": {
+   "reference": {
+    "valeur_finale": 59.4,
+    "rendement_annualise_pct": 9.73,
+    "pire_creux_pct": 81.8,
+    "rendement_sur_creux": 0.119
+   },
+   "regle": {
+    "valeur_finale": 28.61,
+    "rendement_annualise_pct": 7.92,
+    "pire_creux_pct": 59.1,
+    "rendement_sur_creux": 0.134
+   },
+   "regle_taux_long": {
+    "valeur_finale": 48.0,
+    "rendement_annualise_pct": 9.2,
+    "pire_creux_pct": 53.8,
+    "rendement_sur_creux": 0.171
+   },
+   "part_du_temps_investi": 0.642,
+   "changements_par_an": 1.57
+  },
+  "1970_2006": {
+   "reference": {
+    "valeur_finale": 50.23,
+    "rendement_annualise_pct": 11.17,
+    "pire_creux_pct": 41.6,
+    "rendement_sur_creux": 0.269
+   },
+   "regle": {
+    "valeur_finale": 17.23,
+    "rendement_annualise_pct": 8.0,
+    "pire_creux_pct": 26.6,
+    "rendement_sur_creux": 0.3
+   },
+   "regle_taux_long": {
+    "valeur_finale": 46.44,
+    "rendement_annualise_pct": 10.93,
+    "pire_creux_pct": 25.0,
+    "rendement_sur_creux": 0.437
+   },
+   "part_du_temps_investi": 0.66,
+   "changements_par_an": 1.7
+  }
+ },
+ "moyenne_10_mois": {
+  "complete_1872_2026": {
+   "reference": {
+    "valeur_finale": 1060925.67,
+    "rendement_annualise_pct": 9.37,
+    "pire_creux_pct": 81.8,
+    "rendement_sur_creux": 0.115
+   },
+   "regle": {
+    "valeur_finale": 66505.65,
+    "rendement_annualise_pct": 7.44,
+    "pire_creux_pct": 51.7,
+    "rendement_sur_creux": 0.144
+   },
+   "regle_taux_long": {
+    "valeur_finale": 812242.63,
+    "rendement_annualise_pct": 9.19,
+    "pire_creux_pct": 47.1,
+    "rendement_sur_creux": 0.195
+   },
+   "part_du_temps_investi": 0.639,
+   "changements_par_an": 1.35
+  },
+  "apres_publication_2007_2026": {
+   "reference": {
+    "valeur_finale": 7.87,
+    "rendement_annualise_pct": 10.96,
+    "pire_creux_pct": 49.0,
+    "rendement_sur_creux": 0.224
+   },
+   "regle": {
+    "valeur_finale": 5.94,
+    "rendement_annualise_pct": 9.39,
+    "pire_creux_pct": 18.9,
+    "rendement_sur_creux": 0.497
+   },
+   "regle_taux_long": {
+    "valeur_finale": 6.75,
+    "rendement_annualise_pct": 10.11,
+    "pire_creux_pct": 18.9,
+    "rendement_sur_creux": 0.534
+   },
+   "part_du_temps_investi": 0.777,
+   "changements_par_an": 0.91
+  },
+  "1872_1925": {
+   "reference": {
+    "valeur_finale": 45.18,
+    "rendement_annualise_pct": 7.31,
+    "pire_creux_pct": 33.9,
+    "rendement_sur_creux": 0.216
+   },
+   "regle": {
+    "valeur_finale": 17.33,
+    "rendement_annualise_pct": 5.42,
+    "pire_creux_pct": 18.9,
+    "rendement_sur_creux": 0.287
+   },
+   "regle_taux_long": {
+    "valeur_finale": 46.38,
+    "rendement_annualise_pct": 7.36,
+    "pire_creux_pct": 11.2,
+    "rendement_sur_creux": 0.655
+   },
+   "part_du_temps_investi": 0.545,
+   "changements_par_an": 1.5
+  },
+  "1926_1969": {
+   "reference": {
+    "valeur_finale": 59.4,
+    "rendement_annualise_pct": 9.73,
+    "pire_creux_pct": 81.8,
+    "rendement_sur_creux": 0.119
+   },
+   "regle": {
+    "valeur_finale": 31.06,
+    "rendement_annualise_pct": 8.12,
+    "pire_creux_pct": 51.7,
+    "rendement_sur_creux": 0.157
+   },
+   "regle_taux_long": {
+    "valeur_finale": 51.37,
+    "rendement_annualise_pct": 9.37,
+    "pire_creux_pct": 47.1,
+    "rendement_sur_creux": 0.199
+   },
+   "part_du_temps_investi": 0.648,
+   "changements_par_an": 1.34
+  },
+  "1970_2006": {
+   "reference": {
+    "valeur_finale": 50.23,
+    "rendement_annualise_pct": 11.17,
+    "pire_creux_pct": 41.6,
+    "rendement_sur_creux": 0.269
+   },
+   "regle": {
+    "valeur_finale": 20.81,
+    "rendement_annualise_pct": 8.55,
+    "pire_creux_pct": 26.6,
+    "rendement_sur_creux": 0.321
+   },
+   "regle_taux_long": {
+    "valeur_finale": 50.5,
+    "rendement_annualise_pct": 11.18,
+    "pire_creux_pct": 25.0,
+    "rendement_sur_creux": 0.447
+   },
+   "part_du_temps_investi": 0.694,
+   "changements_par_an": 1.38
+  }
+ },
+ "moyenne_12_mois": {
+  "complete_1872_2026": {
+   "reference": {
+    "valeur_finale": 1060925.67,
+    "rendement_annualise_pct": 9.37,
+    "pire_creux_pct": 81.8,
+    "rendement_sur_creux": 0.115
+   },
+   "regle": {
+    "valeur_finale": 103513.26,
+    "rendement_annualise_pct": 7.74,
+    "pire_creux_pct": 39.0,
+    "rendement_sur_creux": 0.198
+   },
+   "regle_taux_long": {
+    "valeur_finale": 1250782.14,
+    "rendement_annualise_pct": 9.49,
+    "pire_creux_pct": 34.8,
+    "rendement_sur_creux": 0.273
+   },
+   "part_du_temps_investi": 0.638,
+   "changements_par_an": 1.16
+  },
+  "apres_publication_2007_2026": {
+   "reference": {
+    "valeur_finale": 7.87,
+    "rendement_annualise_pct": 10.96,
+    "pire_creux_pct": 49.0,
+    "rendement_sur_creux": 0.224
+   },
+   "regle": {
+    "valeur_finale": 5.59,
+    "rendement_annualise_pct": 9.06,
+    "pire_creux_pct": 18.9,
+    "rendement_sur_creux": 0.479
+   },
+   "regle_taux_long": {
+    "valeur_finale": 6.37,
+    "rendement_annualise_pct": 9.78,
+    "pire_creux_pct": 18.9,
+    "rendement_sur_creux": 0.517
+   },
+   "part_du_temps_investi": 0.773,
+   "changements_par_an": 1.11
+  },
+  "1872_1925": {
+   "reference": {
+    "valeur_finale": 45.18,
+    "rendement_annualise_pct": 7.31,
+    "pire_creux_pct": 33.9,
+    "rendement_sur_creux": 0.216
+   },
+   "regle": {
+    "valeur_finale": 18.98,
+    "rendement_annualise_pct": 5.6,
+    "pire_creux_pct": 16.8,
+    "rendement_sur_creux": 0.334
+   },
+   "regle_taux_long": {
+    "valeur_finale": 51.84,
+    "rendement_annualise_pct": 7.59,
+    "pire_creux_pct": 12.7,
+    "rendement_sur_creux": 0.596
+   },
+   "part_du_temps_investi": 0.535,
+   "changements_par_an": 1.31
+  },
+  "1926_1969": {
+   "reference": {
+    "valeur_finale": 59.4,
+    "rendement_annualise_pct": 9.73,
+    "pire_creux_pct": 81.8,
+    "rendement_sur_creux": 0.119
+   },
+   "regle": {
+    "valeur_finale": 35.08,
+    "rendement_annualise_pct": 8.42,
+    "pire_creux_pct": 39.0,
+    "rendement_sur_creux": 0.216
+   },
+   "regle_taux_long": {
+    "valeur_finale": 57.89,
+    "rendement_annualise_pct": 9.66,
+    "pire_creux_pct": 34.8,
+    "rendement_sur_creux": 0.278
+   },
+   "part_du_temps_investi": 0.648,
+   "changements_par_an": 1.2
+  },
+  "1970_2006": {
+   "reference": {
+    "valeur_finale": 50.23,
+    "rendement_annualise_pct": 11.17,
+    "pire_creux_pct": 41.6,
+    "rendement_sur_creux": 0.269
+   },
+   "regle": {
+    "valeur_finale": 27.83,
+    "rendement_annualise_pct": 9.41,
+    "pire_creux_pct": 26.8,
+    "rendement_sur_creux": 0.35
+   },
+   "regle_taux_long": {
+    "valeur_finale": 65.46,
+    "rendement_annualise_pct": 11.96,
+    "pire_creux_pct": 25.0,
+    "rendement_sur_creux": 0.478
+   },
+   "part_du_temps_investi": 0.705,
+   "changements_par_an": 0.89
+  }
+ },
+ "moyenne_14_mois": {
+  "complete_1872_2026": {
+   "reference": {
+    "valeur_finale": 1060925.67,
+    "rendement_annualise_pct": 9.37,
+    "pire_creux_pct": 81.8,
+    "rendement_sur_creux": 0.115
+   },
+   "regle": {
+    "valeur_finale": 69853.76,
+    "rendement_annualise_pct": 7.47,
+    "pire_creux_pct": 38.9,
+    "rendement_sur_creux": 0.192
+   },
+   "regle_taux_long": {
+    "valeur_finale": 834920.9,
+    "rendement_annualise_pct": 9.21,
+    "pire_creux_pct": 34.7,
+    "rendement_sur_creux": 0.265
+   },
+   "part_du_temps_investi": 0.64,
+   "changements_par_an": 1.03
+  },
+  "apres_publication_2007_2026": {
+   "reference": {
+    "valeur_finale": 7.87,
+    "rendement_annualise_pct": 10.96,
+    "pire_creux_pct": 49.0,
+    "rendement_sur_creux": 0.224
+   },
+   "regle": {
+    "valeur_finale": 4.93,
+    "rendement_annualise_pct": 8.37,
+    "pire_creux_pct": 18.9,
+    "rendement_sur_creux": 0.443
+   },
+   "regle_taux_long": {
+    "valeur_finale": 5.55,
+    "rendement_annualise_pct": 9.02,
+    "pire_creux_pct": 18.9,
+    "rendement_sur_creux": 0.477
+   },
+   "part_du_temps_investi": 0.794,
+   "changements_par_an": 0.81
+  },
+  "1872_1925": {
+   "reference": {
+    "valeur_finale": 45.18,
+    "rendement_annualise_pct": 7.31,
+    "pire_creux_pct": 33.9,
+    "rendement_sur_creux": 0.216
+   },
+   "regle": {
+    "valeur_finale": 20.98,
+    "rendement_annualise_pct": 5.8,
+    "pire_creux_pct": 16.4,
+    "rendement_sur_creux": 0.354
+   },
+   "regle_taux_long": {
+    "valeur_finale": 57.56,
+    "rendement_annualise_pct": 7.79,
+    "pire_creux_pct": 12.7,
+    "rendement_sur_creux": 0.612
+   },
+   "part_du_temps_investi": 0.534,
+   "changements_par_an": 1.24
+  },
+  "1926_1969": {
+   "reference": {
+    "valeur_finale": 59.4,
+    "rendement_annualise_pct": 9.73,
+    "pire_creux_pct": 81.8,
+    "rendement_sur_creux": 0.119
+   },
+   "regle": {
+    "valeur_finale": 27.75,
+    "rendement_annualise_pct": 7.85,
+    "pire_creux_pct": 38.9,
+    "rendement_sur_creux": 0.202
+   },
+   "regle_taux_long": {
+    "valeur_finale": 45.59,
+    "rendement_annualise_pct": 9.07,
+    "pire_creux_pct": 34.7,
+    "rendement_sur_creux": 0.261
+   },
+   "part_du_temps_investi": 0.648,
+   "changements_par_an": 1.11
+  },
+  "1970_2006": {
+   "reference": {
+    "valeur_finale": 50.23,
+    "rendement_annualise_pct": 11.17,
+    "pire_creux_pct": 41.6,
+    "rendement_sur_creux": 0.269
+   },
+   "regle": {
+    "valeur_finale": 24.35,
+    "rendement_annualise_pct": 9.01,
+    "pire_creux_pct": 25.2,
+    "rendement_sur_creux": 0.358
+   },
+   "regle_taux_long": {
+    "valeur_finale": 57.33,
+    "rendement_annualise_pct": 11.56,
+    "pire_creux_pct": 25.0,
+    "rendement_sur_creux": 0.462
+   },
+   "part_du_temps_investi": 0.705,
+   "changements_par_an": 0.73
+  }
+ },
+ "conditions": {
+  "6": {
+   "creux": false,
+   "rendement_sur_creux": false,
+   "apres_publication": true,
+   "tout": false
+  },
+  "8": {
+   "creux": false,
+   "rendement_sur_creux": true,
+   "apres_publication": true,
+   "tout": false
+  },
+  "10": {
+   "creux": false,
+   "rendement_sur_creux": true,
+   "apres_publication": true,
+   "tout": false
+  },
+  "12": {
+   "creux": true,
+   "rendement_sur_creux": true,
+   "apres_publication": true,
+   "tout": true
+  },
+  "14": {
+   "creux": true,
+   "rendement_sur_creux": true,
+   "apres_publication": true,
+   "tout": true
+  }
+ },
+ "verdict": "rejetee"
+}
