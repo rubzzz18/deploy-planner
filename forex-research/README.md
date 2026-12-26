@@ -182,3 +182,32 @@ scripts/fetch_data.sh          # ~320 Mo, non versionné
 python -m pytest -q tests
 python run_insample.py         # ~15 s
 ```
+
+## Version 8 — Turtle sur neuf autres cryptos (26 décembre 2026)
+
+Règles de la version 7 inchangées, un seul lancement, frais de 0,30 % par
+unité (niveau mesuré en démonstration chez un courtier). Détail :
+`results/turtle_alts.json`.
+
+| Actif | Période | Positions | Gagnantes | PF | Total net | Pire baisse | Avec portage 20 %/an |
+|---|---|---|---|---|---|---|---|
+| SOL | 2020–2026 | 528 | 22 % | 1,37 | +294 R | 74 R | +246 R |
+| XRP | 2018–2026 | 672 | 21 % | 1,50 | +548 R | 114 R | +474 R |
+| BNB | 2017–2026 | 733 | 22 % | 1,36 | +403 R | 155 R | +306 R |
+| ADA | 2018–2026 | 646 | 26 % | 1,49 | +455 R | 78 R | +387 R |
+| LTC | 2017–2026 | 754 | 21 % | 1,03 | +33 R | 269 R | −40 R |
+| DOGE | 2019–2026 | 615 | 18 % | 1,65 | +632 R | 126 R | +577 R |
+| LINK | 2019–2026 | 646 | 21 % | 1,24 | +225 R | 93 R | +168 R |
+| AVAX | 2020–2026 | 523 | 21 % | 1,25 | +197 R | 74 R | +156 R |
+| DOT | 2020–2026 | 538 | 23 % | 1,05 | +34 R | 103 R | −14 R |
+
+Verdict selon le critère fixé d'avance : **solide** (9 sur 9 passent, somme
++2 820 R). À lire avec ces réserves :
+
+- LTC et DOT ne passent que de justesse et deviennent perdants dès qu'on
+  ajoute des frais de portage ou un spread de 0,50 %.
+- Les pires baisses sont très profondes : 74 à 269 R. À 0,5 % de risque par
+  unité, 100 R de baisse représentent la moitié du compte.
+- L'avantage s'affaiblit : somme des neuf actifs +912 R en 2021, +337 R en
+  2023, puis +164 R (2024), +46 R (2025) et +72 R (2026).
+- Biais du survivant et actifs corrélés : voir PROTOCOL.md, version 8.
