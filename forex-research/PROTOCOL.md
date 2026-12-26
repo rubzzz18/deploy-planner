@@ -344,3 +344,58 @@ résultat par année, pire baisse en R, part de positions gagnantes.
 
 Une position complète porte 4 unités. Les résultats en R sont par unité : avec
 x % du capital risqué par unité, la pire baisse en R se multiplie par x %.
+
+# Version 8 — 26 décembre 2026 : Turtle sur neuf autres cryptos (test de solidité)
+
+Écrite et enregistrée avant tout calcul sur ces actifs.
+
+## Question
+
+La stratégie Turtle H4 de la version 7 fonctionne-t-elle ailleurs que sur le
+Bitcoin et l'Ethereum, sans aucun réglage ? Si son résultat vient d'un vrai
+effet de tendance, il doit se retrouver sur d'autres cryptos. S'il vient d'un
+hasard propre à deux actifs, il ne s'y retrouvera pas.
+
+Ce test ne cherche pas une « meilleure » stratégie. Aucune stratégie ne gagne
+à 100 %, et essayer des variantes jusqu'à ce que l'une passe ne prouverait
+rien : la version 7 reste la seule configuration testée.
+
+## Actifs
+
+Les neuf grandes cryptos, hors BTC et ETH, pour lesquelles la même source
+(Binance spot, M1) est disponible et qu'un courtier propose couramment :
+SOL, XRP, BNB, ADA, LTC, DOGE, LINK, AVAX, DOT. Liste fixée avant le test,
+toute l'histoire disponible de chaque actif est utilisée.
+
+## Règles
+
+Strictement celles de la version 7, paramètres inchangés (20/10, 55/20,
+N = ATR 20, stop 2 N, 4 unités tous les 0,5 N). Un seul lancement.
+
+## Frais
+
+Base : 0,30 % du prix par unité, aller-retour. C'est le niveau mesuré en
+démonstration chez un courtier sur BTC et ETH (décembre 2026) ; il est plus
+sévère que la base de la version 7 (0,10 %). Rapportés aussi : sans frais,
+0,10 %, 0,50 %, et 0,30 % plus 20 % par an de portage.
+
+## Verdict
+
+Un actif « passe » si, aux frais de base, total net > 0 R et profit factor
+> 1,0 sur toute son histoire.
+
+- « solide » : au moins 7 actifs sur 9 passent, et la somme des neuf est > 0 R ;
+- « partielle » : 5 ou 6 passent ;
+- « non confirmée » : 4 ou moins.
+
+Rapportés aussi, à titre d'information : résultat par année, pire baisse en R,
+part de positions gagnantes, nombre d'années positives.
+
+## Limites connues d'avance
+
+- Biais du survivant : ces neuf actifs sont ceux qui existent encore et sont
+  devenus grands. Les cryptos disparues ne sont pas dans le test.
+- Les neuf actifs évoluent souvent ensemble : neuf résultats ne valent pas
+  neuf preuves indépendantes.
+- Prix Binance spot, pas ceux d'un courtier ; les spreads réels sur ces actifs
+  peuvent dépasser 0,30 %.
