@@ -1,0 +1,288 @@
+{
+ "Allemagne": {
+  "debut": "1988-10-04",
+  "fin": "2018-10-08",
+  "reference": {
+   "valeur_finale": 9.61,
+   "rendement_annualise_pct": 7.83,
+   "pire_creux_pct": 72.7,
+   "rendement_sur_creux": 0.108
+  },
+  "regle": {
+   "valeur_finale": 8.42,
+   "rendement_annualise_pct": 7.36,
+   "pire_creux_pct": 35.3,
+   "rendement_sur_creux": 0.209
+  },
+  "passe": true,
+  "2007_2018": {
+   "reference": {
+    "valeur_finale": 1.81,
+    "rendement_annualise_pct": 5.18,
+    "pire_creux_pct": 54.8,
+    "rendement_sur_creux": 0.095
+   },
+   "regle": {
+    "valeur_finale": 1.41,
+    "rendement_annualise_pct": 2.99,
+    "pire_creux_pct": 35.3,
+    "rendement_sur_creux": 0.085
+   },
+   "creux_reduit": false
+  },
+  "part_du_temps_investi": 0.699,
+  "changements_par_an": 1.33
+ },
+ "Japon": {
+  "debut": "1965-11-02",
+  "fin": "2018-09-21",
+  "reference": {
+   "valeur_finale": 18.82,
+   "rendement_annualise_pct": 5.71,
+   "pire_creux_pct": 81.9,
+   "rendement_sur_creux": 0.07
+  },
+  "regle": {
+   "valeur_finale": 20.34,
+   "rendement_annualise_pct": 5.86,
+   "pire_creux_pct": 53.2,
+   "rendement_sur_creux": 0.11
+  },
+  "passe": false,
+  "2007_2018": {
+   "reference": {
+    "valeur_finale": 1.39,
+    "rendement_annualise_pct": 2.82,
+    "pire_creux_pct": 61.4,
+    "rendement_sur_creux": 0.046
+   },
+   "regle": {
+    "valeur_finale": 1.66,
+    "rendement_annualise_pct": 4.41,
+    "pire_creux_pct": 31.9,
+    "rendement_sur_creux": 0.138
+   },
+   "creux_reduit": true
+  },
+  "part_du_temps_investi": 0.619,
+  "changements_par_an": 1.57
+ },
+ "Hong Kong": {
+  "debut": "1987-10-02",
+  "fin": "2018-09-28",
+  "reference": {
+   "valeur_finale": 7.04,
+   "rendement_annualise_pct": 6.5,
+   "pire_creux_pct": 65.2,
+   "rendement_sur_creux": 0.1
+  },
+  "regle": {
+   "valeur_finale": 3.06,
+   "rendement_annualise_pct": 3.68,
+   "pire_creux_pct": 51.4,
+   "rendement_sur_creux": 0.072
+  },
+  "passe": false,
+  "2007_2018": {
+   "reference": {
+    "valeur_finale": 1.39,
+    "rendement_annualise_pct": 2.86,
+    "pire_creux_pct": 65.2,
+    "rendement_sur_creux": 0.044
+   },
+   "regle": {
+    "valeur_finale": 1.18,
+    "rendement_annualise_pct": 1.45,
+    "pire_creux_pct": 46.1,
+    "rendement_sur_creux": 0.032
+   },
+   "creux_reduit": false
+  },
+  "part_du_temps_investi": 0.644,
+  "changements_par_an": 1.74
+ },
+ "Suisse": {
+  "debut": "1991-09-03",
+  "fin": "2018-10-08",
+  "reference": {
+   "valeur_finale": 5.17,
+   "rendement_annualise_pct": 6.25,
+   "pire_creux_pct": 56.3,
+   "rendement_sur_creux": 0.111
+  },
+  "regle": {
+   "valeur_finale": 5.4,
+   "rendement_annualise_pct": 6.42,
+   "pire_creux_pct": 39.5,
+   "rendement_sur_creux": 0.163
+  },
+  "passe": false,
+  "2007_2018": {
+   "reference": {
+    "valeur_finale": 1.02,
+    "rendement_annualise_pct": 0.17,
+    "pire_creux_pct": 54.8,
+    "rendement_sur_creux": 0.003
+   },
+   "regle": {
+    "valeur_finale": 1.15,
+    "rendement_annualise_pct": 1.2,
+    "pire_creux_pct": 21.5,
+    "rendement_sur_creux": 0.056
+   },
+   "creux_reduit": true
+  },
+  "part_du_temps_investi": 0.639,
+  "changements_par_an": 1.66
+ },
+ "Inde": {
+  "debut": "1998-05-05",
+  "fin": "2018-10-08",
+  "reference": {
+   "valeur_finale": 8.34,
+   "rendement_annualise_pct": 10.94,
+   "pire_creux_pct": 60.9,
+   "rendement_sur_creux": 0.18
+  },
+  "regle": {
+   "valeur_finale": 7.04,
+   "rendement_annualise_pct": 10.02,
+   "pire_creux_pct": 51.8,
+   "rendement_sur_creux": 0.194
+  },
+  "passe": false,
+  "2007_2018": {
+   "reference": {
+    "valeur_finale": 2.5,
+    "rendement_annualise_pct": 8.1,
+    "pire_creux_pct": 60.9,
+    "rendement_sur_creux": 0.133
+   },
+   "regle": {
+    "valeur_finale": 2.5,
+    "rendement_annualise_pct": 8.09,
+    "pire_creux_pct": 29.2,
+    "rendement_sur_creux": 0.277
+   },
+   "creux_reduit": true
+  },
+  "part_du_temps_investi": 0.673,
+  "changements_par_an": 1.52
+ },
+ "Brésil": {
+  "debut": "1994-02-02",
+  "fin": "2018-09-28",
+  "reference": {
+   "valeur_finale": 95.95,
+   "rendement_annualise_pct": 20.34,
+   "pire_creux_pct": 65.0,
+   "rendement_sur_creux": 0.313
+  },
+  "regle": {
+   "valeur_finale": 17.79,
+   "rendement_annualise_pct": 12.39,
+   "pire_creux_pct": 68.6,
+   "rendement_sur_creux": 0.181
+  },
+  "passe": false,
+  "2007_2018": {
+   "reference": {
+    "valeur_finale": 1.78,
+    "rendement_annualise_pct": 5.06,
+    "pire_creux_pct": 60.0,
+    "rendement_sur_creux": 0.084
+   },
+   "regle": {
+    "valeur_finale": 1.2,
+    "rendement_annualise_pct": 1.58,
+    "pire_creux_pct": 56.2,
+    "rendement_sur_creux": 0.028
+   },
+   "creux_reduit": false
+  },
+  "part_du_temps_investi": 0.649,
+  "changements_par_an": 2.03
+ },
+ "Mexique": {
+  "debut": "1992-09-02",
+  "fin": "2018-10-05",
+  "reference": {
+   "valeur_finale": 34.72,
+   "rendement_annualise_pct": 14.56,
+   "pire_creux_pct": 49.4,
+   "rendement_sur_creux": 0.295
+  },
+  "regle": {
+   "valeur_finale": 9.26,
+   "rendement_annualise_pct": 8.9,
+   "pire_creux_pct": 53.8,
+   "rendement_sur_creux": 0.166
+  },
+  "passe": false,
+  "2007_2018": {
+   "reference": {
+    "valeur_finale": 1.82,
+    "rendement_annualise_pct": 5.21,
+    "pire_creux_pct": 48.6,
+    "rendement_sur_creux": 0.107
+   },
+   "regle": {
+    "valeur_finale": 1.14,
+    "rendement_annualise_pct": 1.12,
+    "pire_creux_pct": 28.3,
+    "rendement_sur_creux": 0.04
+   },
+   "creux_reduit": true
+  },
+  "part_du_temps_investi": 0.694,
+  "changements_par_an": 1.95
+ },
+ "Chine": {
+  "debut": "1996-09-03",
+  "fin": "2018-09-25",
+  "reference": {
+   "valeur_finale": 3.46,
+   "rendement_annualise_pct": 5.78,
+   "pire_creux_pct": 72.0,
+   "rendement_sur_creux": 0.08
+  },
+  "regle": {
+   "valeur_finale": 5.77,
+   "rendement_annualise_pct": 8.27,
+   "pire_creux_pct": 44.3,
+   "rendement_sur_creux": 0.187
+  },
+  "passe": false,
+  "2007_2018": {
+   "reference": {
+    "valeur_finale": 1.04,
+    "rendement_annualise_pct": 0.33,
+    "pire_creux_pct": 72.0,
+    "rendement_sur_creux": 0.005
+   },
+   "regle": {
+    "valeur_finale": 1.95,
+    "rendement_annualise_pct": 5.86,
+    "pire_creux_pct": 44.3,
+    "rendement_sur_creux": 0.132
+   },
+   "creux_reduit": false
+  },
+  "part_du_temps_investi": 0.511,
+  "changements_par_an": 1.54
+ },
+ "indices_qui_passent_par_duree": {
+  "10": 1,
+  "6": 2,
+  "8": 2,
+  "12": 0,
+  "14": 0
+ },
+ "creux_reduit_2007_2018": 4,
+ "conditions": {
+  "six_sur_huit": false,
+  "apres_publication": false,
+  "solidite": false
+ },
+ "verdict": "non confirmee"
+}

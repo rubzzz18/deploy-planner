@@ -36,7 +36,9 @@ def run(c, n):
     active = held.shift(1).fillna(0.0)                                  # la position de la veille porte le rendement du jour
     fee = FEE * (held != held.shift(1).fillna(0.0))
     rule = (1 + active * r) * (1 - fee) - 1
-    return r.loc[start:].iloc[1:], rule.loc[start:].iloc[1:], held.loc[start:], fee.loc[start:] > 0
+    out = rule.loc[start:].iloc[1:].copy()
+    out.iloc[0] = (1 + out.iloc[0]) * (1 - fee.loc[start]) - 1           # frais de la toute première entrée
+    return r.loc[start:].iloc[1:], out, held.loc[start:], fee.loc[start:] > 0
 
 
 def stat(ret):

@@ -317,3 +317,31 @@ en moins par an), et le rapport rendement sur creux est meilleur que la
 référence dans chacune des quatre tranches. La règle est investie 64 % du
 temps et change de position 1,3 fois par an. Les creux sont mesurés sur des
 moyennes mensuelles et sont donc sous-estimés des deux côtés.
+
+## Version 14 — la règle des 10 mois hors des États-Unis (26 décembre 2026)
+
+Huit indices nationaux en cours journaliers jusqu'en 2018, monnaie locale,
+frais de 0,20 % par changement, liquidités à 0 %. Détail :
+`results/faber_world.json`.
+
+| Pays (depuis) | Acheter et garder | Règle 10 mois | Passe |
+|---|---|---|---|
+| Allemagne (1988) | +7,8 %/an, creux 73 % | +7,4 %/an, creux 35 % | oui |
+| Japon (1965) | +5,7 %/an, creux 82 % | +5,9 %/an, creux 53 % | non |
+| Hong Kong (1987) | +6,5 %/an, creux 65 % | +3,7 %/an, creux 51 % | non |
+| Suisse (1991) | +6,3 %/an, creux 56 % | +6,4 %/an, creux 40 % | non |
+| Inde (1998) | +10,9 %/an, creux 61 % | +10,0 %/an, creux 52 % | non |
+| Brésil (1994) | +20,3 %/an, creux 65 % | +12,4 %/an, creux 69 % | non |
+| Mexique (1992) | +14,6 %/an, creux 49 % | +8,9 %/an, creux 54 % | non |
+| Chine (1996) | +5,8 %/an, creux 72 % | +8,3 %/an, creux 44 % | non |
+
+Verdict : **non confirmée** (1 indice sur 8 passe ; sur 2007–2018 le creux est
+nettement réduit pour 4 indices sur 8 ; aucune durée de moyenne ne fait
+mieux). La règle réduit le creux dans six pays sur huit, mais rarement de
+moitié, et elle coûte cher en rendement à Hong Kong, au Brésil et au Mexique.
+Le bon résultat américain de la version 13 ne se généralise donc pas.
+
+Note de méthode : la vérification à la main a révélé, après le premier
+lancement, que les frais de la toute première entrée n'étaient pas comptés
+(0,2 % une seule fois). Corrigé et relancé ; aucun verdict ni aucun creux n'a
+changé, les valeurs finales baissent de 0,2 % au plus.
